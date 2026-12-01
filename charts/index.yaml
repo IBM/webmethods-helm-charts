@@ -3,7 +3,7 @@ entries:
   apianalyticstore:
   - apiVersion: v2
     appVersion: "1.0"
-    created: "2026-12-01T09:08:49.990456989Z"
+    created: "2026-12-01T12:29:56.884187769Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -18,7 +18,7 @@ entries:
       version: 6.6.0
     description: Analytics Store Helm Chart for Kubernetes - Supports Elasticsearch+Kibana
       or OpenSearch+OpenSearch Dashboards
-    digest: 0153218ae362ffb78a960b0b418a252f25579dcf921bdbe55480ef627a32cd32
+    digest: d5f333d97486007b8310a76e0c4ed791d26b442841f53c5afaa680a8b95cafa4
     name: apianalyticstore
     type: application
     urls:
@@ -27,7 +27,7 @@ entries:
   apicontrolplane:
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:49.997763735Z"
+    created: "2026-12-01T12:29:56.89339572Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -35,7 +35,7 @@ entries:
       - softwareag-common
       version: 1.0.3
     description: API Control Plane Helm Chart for Kubernetes
-    digest: 1583a12432df113dde4976f64302465b9ef6a6803856120dfcbde45450c0d5c0
+    digest: 4867b0f085de8902fe96c6d763607d73bf5a8075c4244e92b6380ff409adef7d
     name: apicontrolplane
     type: application
     urls:
@@ -43,7 +43,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:49.996022737Z"
+    created: "2026-12-01T12:29:56.88933746Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -59,7 +59,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:49.99439984Z"
+    created: "2026-12-01T12:29:56.887594292Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -75,7 +75,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:49.992246595Z"
+    created: "2026-12-01T12:29:56.885827335Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -92,7 +92,29 @@ entries:
   apigateway:
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.196594752Z"
+    created: "2026-12-01T12:29:57.025548501Z"
+    dependencies:
+    - name: common
+      repository: https://ibm.github.io/webmethods-helm-charts/charts
+      tags:
+      - softwareag-common
+      version: 1.0.4
+    - condition: prometheus-elasticsearch-exporter.enabled
+      name: prometheus-elasticsearch-exporter
+      repository: https://prometheus-community.github.io/helm-charts
+      tags:
+      - prometheus-elasticsearch-exporter
+      version: 6.6.0
+    description: API Gateway Helm Chart for Kubernetes
+    digest: ccf9ba92086ebe14774ca468b7eb3ec2f3368a78976ec4b2da9d5ebfc5d9ebcf
+    name: apigateway
+    type: application
+    urls:
+    - https://ibm.github.io/webmethods-helm-charts/charts/apigateway-3.15.0.tgz
+    version: 3.15.0
+  - apiVersion: v2
+    appVersion: "10.15"
+    created: "2026-12-01T12:29:57.019112584Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -114,7 +136,7 @@ entries:
     version: 3.14.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.188424647Z"
+    created: "2026-12-01T12:29:57.014710953Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -136,7 +158,7 @@ entries:
     version: 3.13.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.178552372Z"
+    created: "2026-12-01T12:29:57.010204991Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -158,7 +180,7 @@ entries:
     version: 3.12.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.170987043Z"
+    created: "2026-12-01T12:29:57.003608138Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -180,7 +202,7 @@ entries:
     version: 3.12.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.161877789Z"
+    created: "2026-12-01T12:29:56.999174933Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -202,7 +224,7 @@ entries:
     version: 3.12.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.154016272Z"
+    created: "2026-12-01T12:29:56.992933605Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -224,7 +246,7 @@ entries:
     version: 3.11.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.14600359Z"
+    created: "2026-12-01T12:29:56.988613276Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -246,7 +268,7 @@ entries:
     version: 3.10.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.307104999Z"
+    created: "2026-12-01T12:29:57.098246386Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -268,7 +290,7 @@ entries:
     version: 3.9.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.302628134Z"
+    created: "2026-12-01T12:29:57.09382565Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -290,7 +312,7 @@ entries:
     version: 3.8.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.295949767Z"
+    created: "2026-12-01T12:29:57.088027182Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -312,7 +334,7 @@ entries:
     version: 3.7.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.291268492Z"
+    created: "2026-12-01T12:29:57.082051574Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -334,7 +356,7 @@ entries:
     version: 3.6.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.282870646Z"
+    created: "2026-12-01T12:29:57.076778217Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -356,7 +378,7 @@ entries:
     version: 3.6.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.273069106Z"
+    created: "2026-12-01T12:29:57.070254664Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -378,7 +400,7 @@ entries:
     version: 3.6.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.266249091Z"
+    created: "2026-12-01T12:29:57.065944153Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -400,7 +422,7 @@ entries:
     version: 3.6.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.259525227Z"
+    created: "2026-12-01T12:29:57.059914297Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -422,7 +444,7 @@ entries:
     version: 3.6.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.252026633Z"
+    created: "2026-12-01T12:29:57.055396767Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -444,7 +466,7 @@ entries:
     version: 3.5.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.244892212Z"
+    created: "2026-12-01T12:29:57.051273649Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -466,7 +488,7 @@ entries:
     version: 3.4.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.236689933Z"
+    created: "2026-12-01T12:29:57.044771109Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -488,7 +510,7 @@ entries:
     version: 3.4.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.228161599Z"
+    created: "2026-12-01T12:29:57.040609559Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -510,7 +532,7 @@ entries:
     version: 3.3.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.219776586Z"
+    created: "2026-12-01T12:29:57.035163027Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -532,7 +554,7 @@ entries:
     version: 3.3.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.203573424Z"
+    created: "2026-12-01T12:29:57.029676507Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -554,7 +576,7 @@ entries:
     version: 3.2.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.133939886Z"
+    created: "2026-12-01T12:29:56.984227618Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -576,7 +598,7 @@ entries:
     version: 3.1.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.129315239Z"
+    created: "2026-12-01T12:29:56.977538442Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -598,7 +620,7 @@ entries:
     version: 3.0.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.123633374Z"
+    created: "2026-12-01T12:29:56.973496735Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -620,7 +642,7 @@ entries:
     version: 2.1.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.116299967Z"
+    created: "2026-12-01T12:29:56.96751135Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -642,7 +664,7 @@ entries:
     version: 2.1.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.109505339Z"
+    created: "2026-12-01T12:29:56.963485713Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -664,7 +686,7 @@ entries:
     version: 2.1.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.102577478Z"
+    created: "2026-12-01T12:29:56.959512736Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -686,7 +708,7 @@ entries:
     version: 2.1.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.095984359Z"
+    created: "2026-12-01T12:29:56.953616508Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -708,7 +730,7 @@ entries:
     version: 2.0.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.090249449Z"
+    created: "2026-12-01T12:29:56.949765151Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -730,7 +752,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.081101858Z"
+    created: "2026-12-01T12:29:56.94575318Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -752,7 +774,7 @@ entries:
     version: 1.2.9
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.074803201Z"
+    created: "2026-12-01T12:29:56.939881444Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -774,7 +796,7 @@ entries:
     version: 1.2.8
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.07009064Z"
+    created: "2026-12-01T12:29:56.936158135Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -796,7 +818,7 @@ entries:
     version: 1.2.7
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.062567089Z"
+    created: "2026-12-01T12:29:56.932448082Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -818,7 +840,7 @@ entries:
     version: 1.2.6
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.056970465Z"
+    created: "2026-12-01T12:29:56.926687598Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -840,7 +862,7 @@ entries:
     version: 1.2.5
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.050177273Z"
+    created: "2026-12-01T12:29:56.923095343Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -862,7 +884,7 @@ entries:
     version: 1.2.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.035395403Z"
+    created: "2026-12-01T12:29:56.919515873Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -884,7 +906,7 @@ entries:
     version: 1.2.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.029157569Z"
+    created: "2026-12-01T12:29:56.913636223Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -906,7 +928,7 @@ entries:
     version: 1.2.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.022533792Z"
+    created: "2026-12-01T12:29:56.910135386Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -928,7 +950,7 @@ entries:
     version: 1.2.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.013276553Z"
+    created: "2026-12-01T12:29:56.906210913Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -950,7 +972,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.008466941Z"
+    created: "2026-12-01T12:29:56.900191451Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -972,7 +994,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.003641036Z"
+    created: "2026-12-01T12:29:56.896691813Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -998,10 +1020,10 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T09:08:50.311586892Z"
+    created: "2026-12-01T12:29:57.101872589Z"
     description: A Library Helm Chart for grouping common logic between IBM webMethods
       charts. This chart is not deployable by itself.
-    digest: 0f6b329d0cfe00cbc6aa01cd063e877748e1357755b624a8032b51ba2c015ce5
+    digest: 48d87bda0c22856da7d8de141fcab46551ad871cbfb79ef5c1305acb2f64f67a
     home: https://ibm.github.io/webmethods-helm-charts
     icon: https://avatars.githubusercontent.com/u/1459110
     keywords:
@@ -1025,7 +1047,7 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T09:08:50.310831023Z"
+    created: "2026-12-01T12:29:57.101236445Z"
     description: A Library Helm Chart for grouping common logic between IBM webMethods
       charts. This chart is not deployable by itself.
     digest: 09f04ddf7f139bad1ca60a397087282d29793f529760b1b166b8e4fba69f9848
@@ -1052,7 +1074,7 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T09:08:50.31005094Z"
+    created: "2026-12-01T12:29:57.10061783Z"
     description: A Library Helm Chart for grouping common logic between IBM webMethods
       charts. This chart is not deployable by itself.
     digest: e086b4eb72506a3b48e8dc281c7f76526ede56aa577c21213fc6031bea7d9947
@@ -1079,7 +1101,7 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T09:08:50.309305655Z"
+    created: "2026-12-01T12:29:57.100019173Z"
     description: A Library Helm Chart for grouping common logic between Software AG
       charts. This chart is not deployable by itself.
     digest: fe0922bd623fe96f1cce418e9f3c3918f303ea6a7f2a45f20873845f037d9452
@@ -1106,7 +1128,7 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T09:08:50.308498298Z"
+    created: "2026-12-01T12:29:57.099428033Z"
     description: A Library Helm Chart for grouping common logic between Software AG
       charts. This chart is not deployable by itself.
     digest: 7721eb7cd8b3d2c1cf82687502eb7ec5d36caefdf553ccb0ffb62ae8e0308896
@@ -1133,7 +1155,7 @@ entries:
       licenses: Apache-2.0
     apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-12-01T09:08:50.307693299Z"
+    created: "2026-12-01T12:29:57.098817949Z"
     description: A Library Helm Chart for grouping common logic between Software AG
       charts. This chart is not deployable by itself.
     digest: 4c9eda6a44b05e9aa23e33196a67dd1ac6fd767d6a14cee40a312a320a780c8d
@@ -1158,7 +1180,7 @@ entries:
   developerportal:
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.327020021Z"
+    created: "2026-12-01T12:29:57.11577202Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1171,7 +1193,7 @@ entries:
       - prometheus-elasticsearch-exporter
       version: 5.0.0
     description: webMethods Developer Portal Helm Chart for Kubernetes
-    digest: 4b1862ea503a42912f2af77cfd6f6c909bcd687d3c7ca28ff6a71c99fca92778
+    digest: 90e145caeba61ed0af4118afe7bee74d967b5c90fa557b194c50a5e577f8fead
     name: developerportal
     type: application
     urls:
@@ -1179,7 +1201,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.324486946Z"
+    created: "2026-12-01T12:29:57.113443735Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1200,7 +1222,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.322011495Z"
+    created: "2026-12-01T12:29:57.111049042Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1221,7 +1243,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.31967292Z"
+    created: "2026-12-01T12:29:57.108662029Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1242,7 +1264,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.317317606Z"
+    created: "2026-12-01T12:29:57.106488125Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1264,7 +1286,7 @@ entries:
   microservicesruntime:
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.373661145Z"
+    created: "2026-12-01T12:29:57.155356298Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1272,7 +1294,7 @@ entries:
       - webmethods-common
       version: 2.0.0
     description: Microservices Runtime (MSR) Helm Chart for Kubernetes
-    digest: f616f0fd91751bba9664f7db18f7aa59a5ae2d7323aa68f685320e335cd186c1
+    digest: ac3887ac0b2b0c5dd52b1c95c50624483b203eb6256fb3e56cc1c71ab31bfc53
     name: microservicesruntime
     type: application
     urls:
@@ -1280,7 +1302,7 @@ entries:
     version: 1.5.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.371520217Z"
+    created: "2026-12-01T12:29:57.153394053Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1296,7 +1318,7 @@ entries:
     version: 1.5.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.369427581Z"
+    created: "2026-12-01T12:29:57.15141667Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1312,7 +1334,7 @@ entries:
     version: 1.4.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.367323963Z"
+    created: "2026-12-01T12:29:57.149543385Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1328,7 +1350,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.365189614Z"
+    created: "2026-12-01T12:29:57.147614942Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1344,7 +1366,7 @@ entries:
     version: 1.2.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.360891978Z"
+    created: "2026-12-01T12:29:57.144420256Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1360,7 +1382,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.358839083Z"
+    created: "2026-12-01T12:29:57.141599579Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1376,7 +1398,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.356720409Z"
+    created: "2026-12-01T12:29:57.139435902Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1392,7 +1414,7 @@ entries:
     version: 1.0.9
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.354652469Z"
+    created: "2026-12-01T12:29:57.137277193Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1408,7 +1430,7 @@ entries:
     version: 1.0.8
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.352554832Z"
+    created: "2026-12-01T12:29:57.135139063Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1424,7 +1446,7 @@ entries:
     version: 1.0.7
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.350587098Z"
+    created: "2026-12-01T12:29:57.133053244Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1440,7 +1462,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.345313778Z"
+    created: "2026-12-01T12:29:57.128840494Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1456,7 +1478,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.343263483Z"
+    created: "2026-12-01T12:29:57.12698031Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1472,7 +1494,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.341291331Z"
+    created: "2026-12-01T12:29:57.125175221Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1488,7 +1510,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.339290505Z"
+    created: "2026-12-01T12:29:57.123428611Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1504,7 +1526,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.337331466Z"
+    created: "2026-12-01T12:29:57.121571249Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1520,7 +1542,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.335470162Z"
+    created: "2026-12-01T12:29:57.119798646Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1537,7 +1559,7 @@ entries:
   mywebmethodsserver:
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.391762571Z"
+    created: "2026-12-01T12:29:57.174984443Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1545,14 +1567,14 @@ entries:
       - softwareag-common
       version: 1.0.3
     description: My webMethods Server (MWS) Helm Chart for Kubernetes
-    digest: 3a789c908c84fdbe9965a030d78e3326477846f284052a15b4e388a2841c1fcc
+    digest: 1ba720c69709ccf6ab551f11d889d3c576344cdd7448e2c4ca1d3da2f473d7f8
     name: mywebmethodsserver
     urls:
     - https://ibm.github.io/webmethods-helm-charts/charts/mywebmethodsserver-1.3.1.tgz
     version: 1.3.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.38879305Z"
+    created: "2026-12-01T12:29:57.171179371Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1567,7 +1589,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.387183161Z"
+    created: "2026-12-01T12:29:57.169454041Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1582,7 +1604,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.385437681Z"
+    created: "2026-12-01T12:29:57.1676961Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1597,7 +1619,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.383703833Z"
+    created: "2026-12-01T12:29:57.165966911Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1612,7 +1634,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.382022424Z"
+    created: "2026-12-01T12:29:57.164184869Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1627,7 +1649,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.380327168Z"
+    created: "2026-12-01T12:29:57.162461896Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1642,7 +1664,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.378872199Z"
+    created: "2026-12-01T12:29:57.160598066Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1657,7 +1679,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.375255765Z"
+    created: "2026-12-01T12:29:57.157597591Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1673,7 +1695,7 @@ entries:
   terracotta:
   - apiVersion: v2
     appVersion: "12.0"
-    created: "2026-12-01T09:08:50.401791856Z"
+    created: "2026-12-01T12:29:57.185718572Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1689,7 +1711,7 @@ entries:
     version: 3.1.0
   - apiVersion: v2
     appVersion: "12.0"
-    created: "2026-12-01T09:08:50.399254949Z"
+    created: "2026-12-01T12:29:57.18162185Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1705,7 +1727,7 @@ entries:
     version: 3.0.0
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:50.39743743Z"
+    created: "2026-12-01T12:29:57.179873715Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1721,7 +1743,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:50.395643483Z"
+    created: "2026-12-01T12:29:57.178211613Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1737,7 +1759,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: "11.1"
-    created: "2026-12-01T09:08:50.394121799Z"
+    created: "2026-12-01T12:29:57.176591134Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1754,7 +1776,7 @@ entries:
   terracottabigmemorymax:
   - apiVersion: v2
     appVersion: 4.5.1
-    created: "2026-12-01T09:08:50.422177669Z"
+    created: "2026-12-01T12:29:57.204635072Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1770,7 +1792,7 @@ entries:
     version: 3.0.0
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.420797406Z"
+    created: "2026-12-01T12:29:57.203245445Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1786,7 +1808,7 @@ entries:
     version: 2.1.1
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.419405352Z"
+    created: "2026-12-01T12:29:57.201889944Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1802,7 +1824,7 @@ entries:
     version: 2.1.0
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.417688536Z"
+    created: "2026-12-01T12:29:57.200446454Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1818,7 +1840,7 @@ entries:
     version: 2.0.4
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.414262095Z"
+    created: "2026-12-01T12:29:57.197747554Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1834,7 +1856,7 @@ entries:
     version: 2.0.3
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.412854396Z"
+    created: "2026-12-01T12:29:57.19542133Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1850,7 +1872,7 @@ entries:
     version: 2.0.2
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.411419763Z"
+    created: "2026-12-01T12:29:57.19406932Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1866,7 +1888,7 @@ entries:
     version: 2.0.1
   - apiVersion: v2
     appVersion: 4.5.0
-    created: "2026-12-01T09:08:50.410056882Z"
+    created: "2026-12-01T12:29:57.192562399Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1882,7 +1904,7 @@ entries:
     version: 2.0.0
   - apiVersion: v2
     appVersion: 4.4.0
-    created: "2026-12-01T09:08:50.408604406Z"
+    created: "2026-12-01T12:29:57.191232606Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1898,7 +1920,7 @@ entries:
     version: 1.4.0
   - apiVersion: v2
     appVersion: 4.4.0
-    created: "2026-12-01T09:08:50.407225637Z"
+    created: "2026-12-01T12:29:57.189905393Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1914,7 +1936,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: 4.4.0
-    created: "2026-12-01T09:08:50.405857583Z"
+    created: "2026-12-01T12:29:57.188413401Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1930,7 +1952,7 @@ entries:
     version: 1.2.1
   - apiVersion: v2
     appVersion: 4.4.0
-    created: "2026-12-01T09:08:50.404547495Z"
+    created: "2026-12-01T12:29:57.187106993Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -1947,7 +1969,7 @@ entries:
   universalmessaging:
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.4592364Z"
+    created: "2026-12-01T12:29:57.243233446Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1955,7 +1977,7 @@ entries:
       - softwareag-common
       version: 1.0.4
     description: Universal Messaging (UM) Helm Chart for Kubernetes
-    digest: 7a25b40406b104a5537dc142184a685d6af7a1e8917f4468ac1bc9ad217bbf8d
+    digest: 55deda46ec54c3e7e338d523166c3c8d5cb9645b010c97c79a6cf15c3e2ec4d0
     name: universalmessaging
     type: application
     urls:
@@ -1963,7 +1985,7 @@ entries:
     version: 1.4.5
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.457446215Z"
+    created: "2026-12-01T12:29:57.241451064Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1979,7 +2001,7 @@ entries:
     version: 1.4.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.453551107Z"
+    created: "2026-12-01T12:29:57.238146205Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -1995,7 +2017,7 @@ entries:
     version: 1.4.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.451849854Z"
+    created: "2026-12-01T12:29:57.235721161Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2011,7 +2033,7 @@ entries:
     version: 1.4.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.450176729Z"
+    created: "2026-12-01T12:29:57.233783263Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2027,7 +2049,7 @@ entries:
     version: 1.4.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.448482055Z"
+    created: "2026-12-01T12:29:57.231846185Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2043,7 +2065,7 @@ entries:
     version: 1.4.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.446777551Z"
+    created: "2026-12-01T12:29:57.229994543Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2059,7 +2081,7 @@ entries:
     version: 1.3.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.445043565Z"
+    created: "2026-12-01T12:29:57.228002668Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2075,7 +2097,7 @@ entries:
     version: 1.2.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.441103623Z"
+    created: "2026-12-01T12:29:57.224392786Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2091,7 +2113,7 @@ entries:
     version: 1.1.0
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.439408524Z"
+    created: "2026-12-01T12:29:57.22127654Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2107,7 +2129,7 @@ entries:
     version: 1.0.8
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.437533087Z"
+    created: "2026-12-01T12:29:57.219646404Z"
     dependencies:
     - name: common
       repository: https://ibm.github.io/webmethods-helm-charts/charts
@@ -2123,7 +2145,7 @@ entries:
     version: 1.0.7
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.435810321Z"
+    created: "2026-12-01T12:29:57.218019348Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2139,7 +2161,7 @@ entries:
     version: 1.0.6
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.433983474Z"
+    created: "2026-12-01T12:29:57.216323589Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2155,7 +2177,7 @@ entries:
     version: 1.0.5
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.43221078Z"
+    created: "2026-12-01T12:29:57.214690991Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2171,7 +2193,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.429551552Z"
+    created: "2026-12-01T12:29:57.212910546Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2187,7 +2209,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.426717109Z"
+    created: "2026-12-01T12:29:57.20917382Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2203,7 +2225,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.425157506Z"
+    created: "2026-12-01T12:29:57.207615128Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2219,7 +2241,7 @@ entries:
     version: 1.0.1
   - apiVersion: v2
     appVersion: "10.15"
-    created: "2026-12-01T09:08:50.423678175Z"
+    created: "2026-12-01T12:29:57.20609358Z"
     dependencies:
     - name: common
       repository: https://open-source.softwareag.com/webmethods-helm-charts/charts
@@ -2233,4 +2255,4 @@ entries:
     urls:
     - https://ibm.github.io/webmethods-helm-charts/charts/universalmessaging-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-01T09:08:49.983864403Z"
+generated: "2026-12-01T12:29:56.880576579Z"
