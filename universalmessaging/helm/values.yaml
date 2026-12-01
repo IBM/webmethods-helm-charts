@@ -133,6 +133,9 @@ service:
 
   annotations: {}
 
+  # -- List of IP CIDRs allowed to access the LoadBalancer
+  loadBalancerSourceRanges: []
+
 storage:
   # -- Storage size of logs
   logsSize:          2Gi

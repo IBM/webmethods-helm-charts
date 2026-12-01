@@ -44,6 +44,11 @@ spec:
   allocateLoadBalancerNodePorts: {{ $.Values.service.allocateLoadBalancerNodePorts }}
   {{- end }}
 
+  {{- with $.Values.service.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+
   selector:
     statefulset.kubernetes.io/pod-name: {{ include "common.names.fullname" $ }}-{{ $replicaIndex }}
 

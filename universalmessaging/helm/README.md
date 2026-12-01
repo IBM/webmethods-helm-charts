@@ -73,6 +73,8 @@ helm install um webmethods/universalmessaging
 | `1.4.1` | Fix indentation with extra volumes and volume mounts |
 | `1.4.2` | Added annotations to services |
 | `1.4.3` | Added templates (tpl) for image rendering to allow re-use of image repo and tag in values files. |
+| `1.4.4` | Added templates (tpl) for Job names, to allow re-running jobs based on dynamic job names |
+| `1.4.5` | Added loadbalancer source ranges in services. |
 
 ## Values
 
@@ -121,6 +123,7 @@ helm install um webmethods/universalmessaging
 | resources | object | `{}` | Define CPU und memory resources UM and Nginx containers. |
 | securityContext | object | `{}` |  |
 | service.annotations | object | `{}` |  |
+| service.loadBalancerSourceRanges | list | `[]` | List of IP CIDRs allowed to access the LoadBalancer |
 | service.metricPort | int | `9200` |  |
 | service.metricTargetPort | int | `9200` |  |
 | service.metrics.enabled | bool | `true` |  |
