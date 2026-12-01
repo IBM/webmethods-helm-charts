@@ -770,6 +770,14 @@ elasticsearch:
     # -- Annotations for Elasticsearch pod annotations
     annotations: {}
 
+    # Volume Mounts in Elasticsearch pod
+    extraVolumeMounts: []
+    
+    # Security Context in Elasticsearch pod
+    securityContext: {}
+    
+    # Environment Variable in Elasticsearch pod
+    extraEnv: []
 
 kibana:
 
