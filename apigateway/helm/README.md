@@ -231,6 +231,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `3.12.2` | Add `noHost` option on Ingress host entries to omit the `host` field from Ingress rules, enabling pure path-based routing (e.g. for AWS ALB). Fully backward compatible — existing values are unaffected. |
 | `3.13.0` | Add `elasticsearch.volumeClaimDeletePolicy` option to control PVCs on ES uninstalling. |
 | `3.14.0` | OpenShift route for Runtime service/port added. An OpenShift route allows optional `extras` options to be set. |
+| `3.15.0` | Environment Variable setting in ES defaultNodeSet to support [java4shell vulnerability](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability) |
 
 ## Chart Version `3.12.2`
 
@@ -327,7 +328,7 @@ kubectl delete deployment <Helm-release-name>-prometheus-elasticsearch-exporter 
 | elasticsearch.affinity | object | `{}` | Set Pod (anti-) affinity for ElasticSearch. You can use templates inside because `tpl` function is called for rendering. |
 | elasticsearch.annotations | object | `{}` | Annotations for Elasticsearch crd |
 | elasticsearch.certificateSecretName | string | `"{{ include \"common.names.fullname\" .}}-es-tls-secret"` | The name of the secret holding the tls secret By default the name will be fullname of release + "es-tls-secret" |
-| elasticsearch.defaultNodeSet | object | `{"annotations":{},"count":1,"extraCmdPluginInstaller":"","extraConfig":{},"extraInitContainers":{},"installMapperSizePlugin":true,"memoryMapping":false,"setMaxMapCount":true}` | Default Node Set |
+| elasticsearch.defaultNodeSet | object | `{"annotations":{},"count":1,"extraCmdPluginInstaller":"","extraConfig":{},"extraEnv":[],"extraInitContainers":{},"extraVolumeMounts":[],"installMapperSizePlugin":true,"memoryMapping":false,"securityContext":{},"setMaxMapCount":true}` | Default Node Set |
 | elasticsearch.defaultNodeSet.annotations | object | `{}` | Annotations for Elasticsearch pod annotations |
 | elasticsearch.defaultNodeSet.count | int | `1` | the number of replicas for Elastic Search |
 | elasticsearch.defaultNodeSet.extraCmdPluginInstaller | string | `""` | Extra command before Plugin Installer is called. This can be used to set environment variable regarding Proxy settings bevore the Plugin Installer is called. The Plugin Installer needs the `CLI_JAVA_OPTS` environment variable to work through a proxy. Use the following template for setting Java options to install Plugins behind a proxy. `export CLI_JAVA_OPTS="-Dhttp.proxyHost=host_name -Dhttp.proxyPort=port_number -Dhttps.proxyHost=host_name -Dhttps.proxyPort=https_port_number"` |
