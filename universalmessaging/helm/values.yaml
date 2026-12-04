@@ -294,7 +294,7 @@ readinessProbe:
   failureThreshold: 3
 
 # -- Deploy Nginx as external LB. The LB will be configured to dispatch incoming requests to all `replicaCount` replicas.
-# Nginx is configured by example from [Universal Messaging documentation](https://documentation.softwareag.com/universal_messaging/num10-15/webhelp/num-webhelp/#page/num-webhelp%2Fre-configure_nginx_to_serve_http_requests.html%23)
+# Nginx is configured by example from [Universal Messaging documentation](https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/10.15.0?topic=messaging-configure-nginx-direct-http-requests-universal)
 externalLoadBalancer: false
 
 # -- Define values for Prometheus Operator to scrap metrics via annotation or ServiceMonitor.

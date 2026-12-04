@@ -11,7 +11,7 @@ See general Prerequisites. Requires chart version `1.4.4` or later (templated jo
 ## How it works
 
 1. The init script is stored in a ConfigMap, created by the chart through `extraConfigMaps`.
-2. The ConfigMap is mounted into the job and executed. The script uses [runUMTool.sh](https://documentation.softwareag.com/universal_messaging/num10-15/webhelp/num-webhelp/index.html#page/num-webhelp%2Fto-title_clu_administration_tools.html%23). The environment variable `DEPLOYMENT` (set by the [Job template](../../helm/templates/job.yaml)) contains the UM service name.
+2. The ConfigMap is mounted into the job and executed. The script uses [runUMTool.sh](https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/10.15.0?topic=guide-command-line-administration-tools). The environment variable `DEPLOYMENT` (set by the [Job template](../../helm/templates/job.yaml)) contains the UM service name.
 3. The job name is built from a dynamic expression:
 
    ```yaml

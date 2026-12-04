@@ -14,7 +14,7 @@ jobs:
     - name: TOOLS_ONLY
       value: "true"
   command: ["/bin/bash"]
-  # -- Shell script to deploy / create assets in UM using [runUMTool.sh](https://documentation.softwareag.com/universal_messaging/num10-15/webhelp/num-webhelp/index.html#page/num-webhelp%2Fto-title_clu_administration_tools.html%23)
+  # -- Shell script to deploy / create assets in UM using [runUMTool.sh](https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/10.15.0?topic=guide-command-line-administration-tools)
   # The following sample creates a Connection Factory using environment variable `$DEPLOYMENT` to reach the UM host. 
   args:
     - -c
