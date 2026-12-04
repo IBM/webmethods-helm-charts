@@ -179,6 +179,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | Use-case | Description |
 |-----|------|
 | [apigw-11](../examples/apigw-11/README.md) | Hints to deploy version 11  |
+| [apigw-gateway](../examples/apigw-gateway/README.md) | Expose API Gateway using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [custom-certs](../examples/customcerts/README.md) | Importing und using of custom certificates   |
 | [custom-resource-objects](../examples/custom-resource-objects/README.md) | Example of deploying Custom Resource objects  |
 | [es-plugin-offline](../examples/es-plugin-offline/README.md) | Offline installation of Elasticsearch plugins  |
@@ -231,6 +232,8 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `3.12.2` | Add `noHost` option on Ingress host entries to omit the `host` field from Ingress rules, enabling pure path-based routing (e.g. for AWS ALB). Fully backward compatible — existing values are unaffected. |
 | `3.13.0` | Add `elasticsearch.volumeClaimDeletePolicy` option to control PVCs on ES uninstalling. |
 | `3.14.0` | OpenShift route for Runtime service/port added. An OpenShift route allows optional `extras` options to be set. |
+| `3.15.0` | Environment Variable setting in ES defaultNodeSet to support [java4shell vulnerability](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability) |
+| `3.16.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support for API Gateway endpoints (UI, Runtime, and Admin). |
 
 ## Chart Version `3.12.2`
 
@@ -315,7 +318,7 @@ kubectl delete deployment <Helm-release-name>-prometheus-elasticsearch-exporter 
 | apigw.rtService | string | `"apigw-rt-svc"` |  |
 | apigw.runtimeExternalPort | int | `6555` | External Runtime Port for Reverse Invoke Setups. This port must be manually setup after API Gateway was initizalized. |
 | apigw.runtimePort | int | `5556` | The API Gateway runtime port for API invocations. By default API Gateway images do not have this port setup. You must manually set up this port or create post init job that creates this port after API Gateway was initialized. |
-| apigw.sagIsConfigProperties | string | `"/config/application.properties"` | Specifies the location and name of the configuration variables template or the directory containing templates for use with Microservices Runtime or an Integration Server with licensed Microservices functionality. Use a comma-separated list to specify multiple templates and/or directories. See: https://documentation.softwareag.com/webmethods/integration_server/pie10-15/webhelp/pie-webhelp/index.html#page/pie-webhelp%2Fto-sag_environment_variables_2.html Note: should only be used for passing simple configurations such as extended settings. For all other configurations of API Gateway, use the official Admin REST API. |
+| apigw.sagIsConfigProperties | string | `"/config/application.properties"` | Specifies the location and name of the configuration variables template or the directory containing templates for use with Microservices Runtime or an Integration Server with licensed Microservices functionality. Use a comma-separated list to specify multiple templates and/or directories. See: https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/10.15.0?topic=guide-environment-variables Note: should only be used for passing simple configurations such as extended settings. For all other configurations of API Gateway, use the official Admin REST API. |
 | apigw.serviceName | string | `"apigw"` |  |
 | apigw.startupProbe | object | `{"failureThreshold":12,"periodSeconds":30,"successThreshold":1,"tcpSocket":{"port":"admin-http"},"timeoutSeconds":1}` | startupProbe configuration for API Gateway container. Runs before the livenessProbe. It is used to determine if the container has finished starting. |
 | apigw.uiPort | int | `9072` | The default API Administration UI port |
@@ -327,7 +330,7 @@ kubectl delete deployment <Helm-release-name>-prometheus-elasticsearch-exporter 
 | elasticsearch.affinity | object | `{}` | Set Pod (anti-) affinity for ElasticSearch. You can use templates inside because `tpl` function is called for rendering. |
 | elasticsearch.annotations | object | `{}` | Annotations for Elasticsearch crd |
 | elasticsearch.certificateSecretName | string | `"{{ include \"common.names.fullname\" .}}-es-tls-secret"` | The name of the secret holding the tls secret By default the name will be fullname of release + "es-tls-secret" |
-| elasticsearch.defaultNodeSet | object | `{"annotations":{},"count":1,"extraCmdPluginInstaller":"","extraConfig":{},"extraInitContainers":{},"installMapperSizePlugin":true,"memoryMapping":false,"setMaxMapCount":true}` | Default Node Set |
+| elasticsearch.defaultNodeSet | object | `{"annotations":{},"count":1,"extraCmdPluginInstaller":"","extraConfig":{},"extraEnv":[],"extraInitContainers":{},"extraVolumeMounts":[],"installMapperSizePlugin":true,"memoryMapping":false,"securityContext":{},"setMaxMapCount":true}` | Default Node Set |
 | elasticsearch.defaultNodeSet.annotations | object | `{}` | Annotations for Elasticsearch pod annotations |
 | elasticsearch.defaultNodeSet.count | int | `1` | the number of replicas for Elastic Search |
 | elasticsearch.defaultNodeSet.extraCmdPluginInstaller | string | `""` | Extra command before Plugin Installer is called. This can be used to set environment variable regarding Proxy settings bevore the Plugin Installer is called. The Plugin Installer needs the `CLI_JAVA_OPTS` environment variable to work through a proxy. Use the following template for setting Java options to install Plugins behind a proxy. `export CLI_JAVA_OPTS="-Dhttp.proxyHost=host_name -Dhttp.proxyPort=port_number -Dhttps.proxyHost=host_name -Dhttps.proxyPort=https_port_number"` |
@@ -373,6 +376,42 @@ kubectl delete deployment <Helm-release-name>-prometheus-elasticsearch-exporter 
 | extraVolumeMounts | list | `[]` | Extra volume mounts - name: extras   mountPath: /usr/share/extras   readOnly: true |
 | extraVolumes | list | `[]` | Exta volumes that should be mounted. - name: extras   emptyDir: {} |
 | fullnameOverride | string | `""` | Overwrites full workload name. As default, the workload name is release name + '-' + Chart name. |
+| gateway.annotations | object | `{}` | Gateway annotations |
+| gateway.className | string | `""` | GatewayClass name (e.g. istio, envoy-gateway, cilium, contour) |
+| gateway.create | bool | `true` | Controls whether to create Gateway resources. Set to false to only create HTTPRoutes referencing an existing Gateway |
+| gateway.defaultDomain | string | `"my-domain.com"` | Default domain for generated hostnames: <fullname>-<name>.<defaultDomain> |
+| gateway.listeners | list | `[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]` | Gateway listeners (defaults to HTTP on port 80 if empty) |
+| gateway.parentRefs | list | `[]` | Parent references for HTTPRoutes (defaults to the created Gateway if empty) |
+| gateways.admin.annotations | object | `{}` |  |
+| gateways.admin.className | string | `""` |  |
+| gateways.admin.defaultHost | string | `""` |  |
+| gateways.admin.enabled | bool | `false` | Enable Gateway API for Admin |
+| gateways.admin.hosts[0].host | string | `""` |  |
+| gateways.admin.hosts[0].paths[0].path | string | `"/"` |  |
+| gateways.admin.hosts[0].paths[0].pathType | string | `"PathPrefix"` |  |
+| gateways.admin.svcName | string | `""` |  |
+| gateways.admin.svcPort | string | `""` |  |
+| gateways.admin.tls | list | `[]` |  |
+| gateways.rt.annotations | object | `{}` |  |
+| gateways.rt.className | string | `""` |  |
+| gateways.rt.defaultHost | string | `""` |  |
+| gateways.rt.enabled | bool | `false` | Enable Gateway API for Runtime |
+| gateways.rt.hosts[0].host | string | `""` |  |
+| gateways.rt.hosts[0].paths[0].path | string | `"/gateway"` |  |
+| gateways.rt.hosts[0].paths[0].pathType | string | `"PathPrefix"` |  |
+| gateways.rt.svcName | string | `""` |  |
+| gateways.rt.svcPort | string | `""` |  |
+| gateways.rt.tls | list | `[]` |  |
+| gateways.ui.annotations | object | `{}` |  |
+| gateways.ui.className | string | `""` |  |
+| gateways.ui.defaultHost | string | `""` |  |
+| gateways.ui.enabled | bool | `false` | Enable Gateway API for UI |
+| gateways.ui.hosts[0].host | string | `""` |  |
+| gateways.ui.hosts[0].paths[0].path | string | `"/"` |  |
+| gateways.ui.hosts[0].paths[0].pathType | string | `"PathPrefix"` |  |
+| gateways.ui.svcName | string | `""` |  |
+| gateways.ui.svcPort | string | `""` |  |
+| gateways.ui.tls | list | `[]` |  |
 | global.apigwHealthPort | int | `5555` | Port for health check for kibana startup, must same value as apigwAdminPort |
 | global.apigwHealthProtocol | string | `"http"` | Protocol for health check for kibana startup, must be http / https |
 | global.apigwHealthService | string | `"apigw-admin-svc"` | Service name for health check for kibana startup, must same value as apigwAdminService |
