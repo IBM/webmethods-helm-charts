@@ -526,7 +526,7 @@ apigw:
   # or the directory containing templates for use with Microservices Runtime or
   # an Integration Server with licensed Microservices functionality. Use a
   # comma-separated list to specify multiple templates and/or directories.
-  # See: https://documentation.softwareag.com/webmethods/integration_server/pie10-15/webhelp/pie-webhelp/index.html#page/pie-webhelp%2Fto-sag_environment_variables_2.html
+  # See: https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/10.15.0?topic=guide-environment-variables
   # Note: should only be used for passing simple configurations such as extended
   # settings. For all other configurations of API Gateway, use the official
   # Admin REST API.
