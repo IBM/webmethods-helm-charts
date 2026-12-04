@@ -179,6 +179,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | Use-case | Description |
 |-----|------|
 | [apigw-11](../examples/apigw-11/README.md) | Hints to deploy version 11  |
+| [apigw-gateway](../examples/apigw-gateway/README.md) | Expose API Gateway using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [custom-certs](../examples/customcerts/README.md) | Importing und using of custom certificates   |
 | [custom-resource-objects](../examples/custom-resource-objects/README.md) | Example of deploying Custom Resource objects  |
 | [es-plugin-offline](../examples/es-plugin-offline/README.md) | Offline installation of Elasticsearch plugins  |
@@ -232,6 +233,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `3.13.0` | Add `elasticsearch.volumeClaimDeletePolicy` option to control PVCs on ES uninstalling. |
 | `3.14.0` | OpenShift route for Runtime service/port added. An OpenShift route allows optional `extras` options to be set. |
 | `3.15.0` | Environment Variable setting in ES defaultNodeSet to support [java4shell vulnerability](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability) |
+| `3.16.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support for API Gateway endpoints (UI, Runtime, and Admin). |
 
 ## Chart Version `3.12.2`
 
@@ -374,6 +376,42 @@ kubectl delete deployment <Helm-release-name>-prometheus-elasticsearch-exporter 
 | extraVolumeMounts | list | `[]` | Extra volume mounts - name: extras   mountPath: /usr/share/extras   readOnly: true |
 | extraVolumes | list | `[]` | Exta volumes that should be mounted. - name: extras   emptyDir: {} |
 | fullnameOverride | string | `""` | Overwrites full workload name. As default, the workload name is release name + '-' + Chart name. |
+| gateway.annotations | object | `{}` | Gateway annotations |
+| gateway.className | string | `""` | GatewayClass name (e.g. istio, envoy-gateway, cilium, contour) |
+| gateway.create | bool | `true` | Controls whether to create Gateway resources. Set to false to only create HTTPRoutes referencing an existing Gateway |
+| gateway.defaultDomain | string | `"my-domain.com"` | Default domain for generated hostnames: <fullname>-<name>.<defaultDomain> |
+| gateway.listeners | list | `[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]` | Gateway listeners (defaults to HTTP on port 80 if empty) |
+| gateway.parentRefs | list | `[]` | Parent references for HTTPRoutes (defaults to the created Gateway if empty) |
+| gateways.admin.annotations | object | `{}` |  |
+| gateways.admin.className | string | `""` |  |
+| gateways.admin.defaultHost | string | `""` |  |
+| gateways.admin.enabled | bool | `false` | Enable Gateway API for Admin |
+| gateways.admin.hosts[0].host | string | `""` |  |
+| gateways.admin.hosts[0].paths[0].path | string | `"/"` |  |
+| gateways.admin.hosts[0].paths[0].pathType | string | `"PathPrefix"` |  |
+| gateways.admin.svcName | string | `""` |  |
+| gateways.admin.svcPort | string | `""` |  |
+| gateways.admin.tls | list | `[]` |  |
+| gateways.rt.annotations | object | `{}` |  |
+| gateways.rt.className | string | `""` |  |
+| gateways.rt.defaultHost | string | `""` |  |
+| gateways.rt.enabled | bool | `false` | Enable Gateway API for Runtime |
+| gateways.rt.hosts[0].host | string | `""` |  |
+| gateways.rt.hosts[0].paths[0].path | string | `"/gateway"` |  |
+| gateways.rt.hosts[0].paths[0].pathType | string | `"PathPrefix"` |  |
+| gateways.rt.svcName | string | `""` |  |
+| gateways.rt.svcPort | string | `""` |  |
+| gateways.rt.tls | list | `[]` |  |
+| gateways.ui.annotations | object | `{}` |  |
+| gateways.ui.className | string | `""` |  |
+| gateways.ui.defaultHost | string | `""` |  |
+| gateways.ui.enabled | bool | `false` | Enable Gateway API for UI |
+| gateways.ui.hosts[0].host | string | `""` |  |
+| gateways.ui.hosts[0].paths[0].path | string | `"/"` |  |
+| gateways.ui.hosts[0].paths[0].pathType | string | `"PathPrefix"` |  |
+| gateways.ui.svcName | string | `""` |  |
+| gateways.ui.svcPort | string | `""` |  |
+| gateways.ui.tls | list | `[]` |  |
 | global.apigwHealthPort | int | `5555` | Port for health check for kibana startup, must same value as apigwAdminPort |
 | global.apigwHealthProtocol | string | `"http"` | Protocol for health check for kibana startup, must be http / https |
 | global.apigwHealthService | string | `"apigw-admin-svc"` | Service name for health check for kibana startup, must same value as apigwAdminService |

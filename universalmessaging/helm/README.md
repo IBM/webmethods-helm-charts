@@ -31,6 +31,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | Use-case | Description |
 |-----|------|
 | [post-init](../examples/post-init/README.md) | Post-initialize UM server deployment |
+| [um-gateway](../examples/um-gateway/README.md) | Expose Universal Messaging using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 
 ## Install Universal Messaging Release
 
@@ -75,6 +76,7 @@ helm install um webmethods/universalmessaging
 | `1.4.3` | Added templates (tpl) for image rendering to allow re-use of image repo and tag in values files. |
 | `1.4.4` | Added templates (tpl) for Job names, to allow re-running jobs based on dynamic job names |
 | `1.4.5` | Added loadbalancer source ranges in services. |
+| `1.5.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 ## Values
 
@@ -93,6 +95,20 @@ helm install um webmethods/universalmessaging
 | extraVolumeMounts | list | `[]` | Extra volume mounts |
 | extraVolumes | list | `[]` | Exta volumes that should be mounted. |
 | fullnameOverride | string | `""` | Overwrites full workload name. As default, the workload name is release name + '-' + Chart name. |
+| gateway.annotations | object | `{}` | Gateway annotations |
+| gateway.className | string | `""` | GatewayClass name (e.g. istio, envoy-gateway, cilium, contour) |
+| gateway.create | bool | `true` | Controls whether to create the Gateway resource. Set to false to only create HTTPRoute referencing an existing Gateway |
+| gateway.defaultHostname | string | `"um.mydomain.com"` | Default hostname for Gateway and HTTPRoute |
+| gateway.enabled | bool | `false` | Enable Kubernetes Gateway API (Gateway and/or HTTPRoute) |
+| gateway.hosts | list | `[{"host":"","paths":[{"path":"/","pathType":"PathPrefix","port":9000}]}]` | HTTPRoute hosts / paths configuration analogously to Ingress |
+| gateway.hosts[0] | object | `{"host":"","paths":[{"path":"/","pathType":"PathPrefix","port":9000}]}` | Hostname of HTTPRoute. By default the defaultHostname is used. |
+| gateway.hosts[0].paths | list | `[{"path":"/","pathType":"PathPrefix","port":9000}]` | Address the backend |
+| gateway.hosts[0].paths[0] | object | `{"path":"/","pathType":"PathPrefix","port":9000}` | Path to address the backend |
+| gateway.hosts[0].paths[0].pathType | string | `"PathPrefix"` | Path match type (PathPrefix or Exact) |
+| gateway.hosts[0].paths[0].port | int | `9000` | Port of service |
+| gateway.listeners | list | `[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]` | Gateway listeners (defaults to a standard HTTP listener on port 80 if empty) |
+| gateway.parentRefs | list | `[]` | Parent references for HTTPRoute (defaults to this Gateway if empty) |
+| gateway.tls | list | `[]` | TLS configuration for Gateway |
 | image | object | `{"pullPolicy":"Always","repository":"sagcr.azurecr.io/universalmessaging-server","tag":"10.15"}` | Run this image |
 | image.pullPolicy | string | `"Always"` | Pull with policy |
 | image.repository | string | `"sagcr.azurecr.io/universalmessaging-server"` | Pull this image. Default is UM from [IBM webMethods Container Registry](https://containers.webmethods.io) |
