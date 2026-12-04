@@ -1,0 +1,40 @@
+# Disable standard Ingresses
+ingresses:
+  ui:
+    enabled: false
+  rt:
+    enabled: false
+  admin:
+    enabled: false
+
+# Enable Kubernetes Gateway API (Gateway and HTTPRoute resources)
+gateways:
+  ui:
+    enabled: true
+    hosts:
+      - host: ""
+        paths:
+          - path: /
+            pathType: PathPrefix
+  rt:
+    enabled: true
+    hosts:
+      - host: ""
+        paths:
+          - path: /gateway
+            pathType: PathPrefix
+  admin:
+    enabled: false
+
+# Global Gateway settings
+gateway:
+  defaultDomain: my-domain.com
+  className: eg
+  create: true
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same

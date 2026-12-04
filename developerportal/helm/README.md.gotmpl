@@ -47,6 +47,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 
 | Use-case | Description |
 |-----|------|
+| [devportal-gateway](../examples/devportal-gateway/README.md) | Expose Developer Portal using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [House Keeping Backup](../examples/house-keeping-job/README.md) | Job to backup data of Developer Portal |
 
 ## Version History
@@ -58,5 +59,6 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `1.0.2` | `tpl` function support in `affinity` value added. `topologySpreadConstraints` support added. |
 | `1.0.3` | `priorityClassName` support added. Error is corrected on using value `useDefaultAffinityRule == true`. Now, the release name is used in condition with `app.kubernetes.io/instance`. `affinity` and `topologySpreadConstraints` support added for Elasticsearch. Implementation of `extraConfigMaps` added. |
 | `1.0.4` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
+| `1.1.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 {{ template "chart.valuesSection" . }}

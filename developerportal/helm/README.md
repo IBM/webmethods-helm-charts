@@ -47,6 +47,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 
 | Use-case | Description |
 |-----|------|
+| [devportal-gateway](../examples/devportal-gateway/README.md) | Expose Developer Portal using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [House Keeping Backup](../examples/house-keeping-job/README.md) | Job to backup data of Developer Portal |
 
 ## Version History
@@ -58,6 +59,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `1.0.2` | `tpl` function support in `affinity` value added. `topologySpreadConstraints` support added. |
 | `1.0.3` | `priorityClassName` support added. Error is corrected on using value `useDefaultAffinityRule == true`. Now, the release name is used in condition with `app.kubernetes.io/instance`. `affinity` and `topologySpreadConstraints` support added for Elasticsearch. Implementation of `extraConfigMaps` added. |
 | `1.0.4` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
+| `1.1.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 ## Values
 
@@ -102,6 +104,20 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | extraVolumeMounts | list | `[]` | Extra volume mounts |
 | extraVolumes | list | `[]` | Exta volumes that should be mounted. |
 | fullnameOverride | string | `""` | Overwrites full workload name. As default, the workload name is release name + '-' + Chart name. |
+| gateway.annotations | object | `{}` | Gateway annotations |
+| gateway.className | string | `""` | GatewayClass name (e.g. istio, envoy-gateway, cilium, contour) |
+| gateway.create | bool | `true` | Controls whether to create the Gateway resource. Set to false to only create HTTPRoute referencing an existing Gateway |
+| gateway.defaultHostname | string | `"devportal.mydomain.com"` | Default hostname for Gateway and HTTPRoute |
+| gateway.enabled | bool | `false` | Enable Kubernetes Gateway API (Gateway and/or HTTPRoute) |
+| gateway.hosts | list | `[{"host":"","paths":[{"path":"/","pathType":"PathPrefix","port":80}]}]` | HTTPRoute hosts / paths configuration analogously to Ingress |
+| gateway.hosts[0] | object | `{"host":"","paths":[{"path":"/","pathType":"PathPrefix","port":80}]}` | Hostname of HTTPRoute. By default the defaultHostname is used. |
+| gateway.hosts[0].paths | list | `[{"path":"/","pathType":"PathPrefix","port":80}]` | Address the backend |
+| gateway.hosts[0].paths[0] | object | `{"path":"/","pathType":"PathPrefix","port":80}` | Path to address the backend |
+| gateway.hosts[0].paths[0].pathType | string | `"PathPrefix"` | Path match type (PathPrefix or Exact) |
+| gateway.hosts[0].paths[0].port | int | `80` | Port of service |
+| gateway.listeners | list | `[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]` | Gateway listeners (defaults to a standard HTTP listener on port 80 if empty) |
+| gateway.parentRefs | list | `[]` | Parent references for HTTPRoute (defaults to this Gateway if empty) |
+| gateway.tls | list | `[]` | TLS configuration for Gateway |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
 | image.repository | string | `"ibmwebmethods.azurecr.io/devportal"` | The repository for the image. By default,  this points to the IBM webMethods container repository.  Change this for air-gapped installations or custom images. For the IBM webMethods container repository you need to have a  valid access token stored as registry credentials |
 | image.tag | string | `"10.15"` | The image tag of the apigateway image default this will be the latest version.  For realworld scenarios SAG recommends to use a  specific version to not accidently change production versions with newer images. |

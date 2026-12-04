@@ -252,6 +252,81 @@ ingress:
     secretProviderClassName: ""
     secretProviderParameters: {}
 
+# multiple gateways / HTTPRoutes for ui, rt, and admin
+gateways:
+  ui:
+    # -- Enable Gateway API for UI
+    enabled: false
+    defaultHost: ""
+    svcName: ""
+    svcPort: ""
+    className: ""
+    annotations: {}
+    hosts:
+      - host: ""
+        paths:
+          - path: /
+            pathType: PathPrefix
+    tls: []
+    # - secretName: ""
+    #   hosts: []
+  rt:
+    # -- Enable Gateway API for Runtime
+    enabled: false
+    defaultHost: ""
+    svcName: ""
+    svcPort: ""
+    className: ""
+    annotations: {}
+    hosts:
+      - host: ""
+        paths:
+          - path: /gateway
+            pathType: PathPrefix
+    tls: []
+    # - secretName: ""
+    #   hosts: []
+  admin:
+    # -- Enable Gateway API for Admin
+    enabled: false
+    defaultHost: ""
+    svcName: ""
+    svcPort: ""
+    className: ""
+    annotations: {}
+    hosts:
+      - host: ""
+        paths:
+          - path: /
+            pathType: PathPrefix
+    tls: []
+    # - secretName: ""
+    #   hosts: []
+
+# global gateway settings
+gateway:
+  # -- Default domain for generated hostnames: <fullname>-<name>.<defaultDomain>
+  defaultDomain: my-domain.com
+  # -- GatewayClass name (e.g. istio, envoy-gateway, cilium, contour)
+  className: ""
+  # -- Controls whether to create Gateway resources. Set to false to only create HTTPRoutes referencing an existing Gateway
+  create: true
+  # -- Gateway annotations
+  annotations: {}
+  # -- Gateway listeners (defaults to HTTP on port 80 if empty)
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+  # -- Parent references for HTTPRoutes (defaults to the created Gateway if empty)
+  parentRefs: []
+  # - name: custom-gateway
+  #   namespace: default
+  #   sectionName: http
+
 resources:
   # We usually recommend not to specify default resources and to leave this as a conscious
   # choice for the user. This also increases chances charts run on environments with little
@@ -451,7 +526,7 @@ apigw:
   # or the directory containing templates for use with Microservices Runtime or
   # an Integration Server with licensed Microservices functionality. Use a
   # comma-separated list to specify multiple templates and/or directories.
-  # See: https://documentation.softwareag.com/webmethods/integration_server/pie10-15/webhelp/pie-webhelp/index.html#page/pie-webhelp%2Fto-sag_environment_variables_2.html
+  # See: https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/10.15.0?topic=guide-environment-variables
   # Note: should only be used for passing simple configurations such as extended
   # settings. For all other configurations of API Gateway, use the official
   # Admin REST API.
@@ -770,6 +845,14 @@ elasticsearch:
     # -- Annotations for Elasticsearch pod annotations
     annotations: {}
 
+    # Volume Mounts in Elasticsearch pod
+    extraVolumeMounts: []
+    
+    # Security Context in Elasticsearch pod
+    securityContext: {}
+    
+    # Environment Variable in Elasticsearch pod
+    extraEnv: []
 
 kibana:
 

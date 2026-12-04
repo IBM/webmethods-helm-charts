@@ -51,6 +51,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 |-----|------|
 | [external-postgresql-db](../examples/external-postgresql-db/README.md) | Using MSR with external PostgresQL database |
 | [msr-defaults](../examples/msr-defaults/README.md) | Recommended default application properties|
+| [msr-gateway](../examples/msr-gateway/README.md) | Expose MSR using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [Fluentd Sidecar](../examples/msr-fluentd-sidecar/README.md) | Running with Fluentd Sidecar |
 | [msr-master-password](../examples/msr-master-password/README.md) | Setting master password |
 | [msr-post-init](../examples/msr-post-init/README.md) | Performs *post-init* actions after startup, e.g. deploy assets to Universal Messaging |
@@ -122,5 +123,6 @@ helm install wm-msr webmethods/microservicesruntime   \
 | `1.4.0` | PodDisruptionBudget support added. |
 | `1.5.0` | Option `securityContext` and `podSecurityContext` for jobs are added. |
 | `1.5.1` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
+| `1.6.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 {{ template "chart.valuesSection" . }}

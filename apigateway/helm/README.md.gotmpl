@@ -179,6 +179,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | Use-case | Description |
 |-----|------|
 | [apigw-11](../examples/apigw-11/README.md) | Hints to deploy version 11  |
+| [apigw-gateway](../examples/apigw-gateway/README.md) | Expose API Gateway using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [custom-certs](../examples/customcerts/README.md) | Importing und using of custom certificates   |
 | [custom-resource-objects](../examples/custom-resource-objects/README.md) | Example of deploying Custom Resource objects  |
 | [es-plugin-offline](../examples/es-plugin-offline/README.md) | Offline installation of Elasticsearch plugins  |
@@ -231,6 +232,8 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `3.12.2` | Add `noHost` option on Ingress host entries to omit the `host` field from Ingress rules, enabling pure path-based routing (e.g. for AWS ALB). Fully backward compatible — existing values are unaffected. |
 | `3.13.0` | Add `elasticsearch.volumeClaimDeletePolicy` option to control PVCs on ES uninstalling. |
 | `3.14.0` | OpenShift route for Runtime service/port added. An OpenShift route allows optional `extras` options to be set. |
+| `3.15.0` | Environment Variable setting in ES defaultNodeSet to support [java4shell vulnerability](https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability) |
+| `3.16.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support for API Gateway endpoints (UI, Runtime, and Admin). |
 
 ## Chart Version `3.12.2`
 
