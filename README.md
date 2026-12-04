@@ -13,20 +13,20 @@ helm repo add webmethods https://ibm.github.io/webmethods-helm-charts/charts
 To list the content of repository, type `helm search repo webmethods`
 
 ```
-NAME                                    CHART VERSION   APP VERSION     DESCRIPTION                                       
-webmethods/mywebmethodsserver           1.2.0           10.15           My webMethods Server (MWS) Helm Chart for Kuber...
-webmethods/apicontrolplane              1.1.0           11.1            API Control Plane Helm Chart for Kubernetes       
-webmethods/apigateway                   3.12.2           10.15           API Gateway Helm Chart for Kubernetes             
+NAME                                    CHART VERSION   APP VERSION     DESCRIPTION
+webmethods/mywebmethodsserver           1.4.0           10.15           My webMethods Server (MWS) Helm Chart for Kuber...
+webmethods/apicontrolplane              1.2.0           11.1            API Control Plane Helm Chart for Kubernetes
+webmethods/apigateway                   3.16.0          10.15           API Gateway Helm Chart for Kubernetes
 webmethods/common                       2.0.0           1.0.0           A Library Helm Chart for grouping common logic ...
-webmethods/developerportal              1.0.3           10.15           webMethods Developer Portal Helm Chart for Kube...
-webmethods/microservicesruntime         1.4.0           10.15           Microservices Runtime (MSR) Helm Chart for Kube...
+webmethods/developerportal              1.1.0           10.15           webMethods Developer Portal Helm Chart for Kube...
+webmethods/microservicesruntime         1.6.0           10.15           Microservices Runtime (MSR) Helm Chart for Kube...
 webmethods/terracottabigmemorymax       1.4.0           4.4.0           Terracotta BigMemory Max Helm Chart for Kubernetes
 webmethods/terracottabigmemorymax       2.1.1           4.5.0           Terracotta BigMemory Max Helm Chart for Kubernetes
 webmethods/terracottabigmemorymax       3.0.0           4.5.1           Terracotta BigMemory Max Helm Chart for Kubernetes
 webmethods/terracotta                   1.0.0           < 11.1.0.12     Terracotta Helm Chart for Kubernetes
 webmethods/terracotta                   2.0.0           >= 11.1.0.12    Terracotta Helm Chart for Kubernetes
 webmethods/terracotta                   3.1.0           12.x            Terracotta Helm Chart for Kubernetes
-webmethods/universalmessaging           1.1.0           10.15           Universal Messaging (UM) Helm Chart for Kubernetes
+webmethods/universalmessaging           1.5.0           10.15           Universal Messaging (UM) Helm Chart for Kubernetes
 webmethods/apianalyticstore             1.0.0           1.0             API Analytics Store Helm Chart for Kubernetes
 ```
 

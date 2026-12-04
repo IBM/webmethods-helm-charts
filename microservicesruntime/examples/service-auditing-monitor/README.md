@@ -25,7 +25,7 @@ Unfortunately, If you want to use a Kubernetes cron job to archive the auditing 
 
 ## A Job for Archiving Configuration
 
-[values-archiving-config-job.yaml](./values-archiving-config-job.yaml) contains values to start with Kubernetes job the configuration settings for archiving jobs. The archiving database must point to the auditing database. The Job use the services [pub.monitor.archive:setOperationParameters](https://documentation.softwareag.com/webmethods/monitor/wmn10-15/webhelp/wmn-webhelp/index.html#page/wmn-webhelp%2Fto-archive_folder_10.html%23wwconnect_header) to configure the setting. The following example is for PostgresQL that the archiving database find the IS database in `public` schema.
+[values-archiving-config-job.yaml](./values-archiving-config-job.yaml) contains values to start with Kubernetes job the configuration settings for archiving jobs. The archiving database must point to the auditing database. The Job use the services [pub.monitor.archive:setOperationParameters](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=folder-pubmonitorarchivesetoperationparameters) to configure the setting. The following example is for PostgresQL that the archiving database find the IS database in `public` schema.
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
@@ -44,7 +44,7 @@ Unfortunately, If you want to use a Kubernetes cron job to archive the auditing 
 
 ## A Cron Job for Archiving
 
-[values-archiving-cronjob.yaml](./values-archiving-cronjob.yaml) contains values to start a Kubernetes cron job to archiving auditing data. The job calls the [archiving APIs of WmMonitor packages](https://documentation.softwareag.com/webmethods/monitor/wmn10-15/webhelp/wmn-webhelp/index.html#page/wmn-webhelp%2Fto-archive_folder.html%23)
+[values-archiving-cronjob.yaml](./values-archiving-cronjob.yaml) contains values to start a Kubernetes cron job to archiving auditing data. The job calls the [archiving APIs of WmMonitor packages](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/10.15.0?topic=pubmonitorarchive-folder)
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|

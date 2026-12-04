@@ -51,6 +51,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 |-----|------|
 | [external-postgresql-db](../examples/external-postgresql-db/README.md) | Using MSR with external PostgresQL database |
 | [msr-defaults](../examples/msr-defaults/README.md) | Recommended default application properties|
+| [msr-gateway](../examples/msr-gateway/README.md) | Expose MSR using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 | [Fluentd Sidecar](../examples/msr-fluentd-sidecar/README.md) | Running with Fluentd Sidecar |
 | [msr-master-password](../examples/msr-master-password/README.md) | Setting master password |
 | [msr-post-init](../examples/msr-post-init/README.md) | Performs *post-init* actions after startup, e.g. deploy assets to Universal Messaging |
@@ -122,6 +123,7 @@ helm install wm-msr webmethods/microservicesruntime   \
 | `1.4.0` | PodDisruptionBudget support added. |
 | `1.5.0` | Option `securityContext` and `podSecurityContext` for jobs are added. |
 | `1.5.1` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
+| `1.6.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 ## Values
 
@@ -144,6 +146,20 @@ helm install wm-msr webmethods/microservicesruntime   \
 | extraVolumeMounts | list | `[]` | Extra volume mounts |
 | extraVolumes | list | `[]` | Extra volumes that should be mounted. - name: extras   emptyDir: {} |
 | fullnameOverride | string | `""` | Overwrites full workload name. As default, the workload name is release name + '-' + Chart name. |
+| gateway.annotations | object | `{}` | Gateway annotations |
+| gateway.className | string | `""` | GatewayClass name (e.g. istio, envoy-gateway, cilium, contour) |
+| gateway.create | bool | `true` | Controls whether to create the Gateway resource. Set to false to only create HTTPRoute referencing an existing Gateway |
+| gateway.defaultHostname | string | `"msr.mydomain.com"` | Default hostname for Gateway and HTTPRoute |
+| gateway.enabled | bool | `false` | Enable Kubernetes Gateway API (Gateway and/or HTTPRoute) |
+| gateway.hosts | list | `[{"host":"","paths":[{"path":"/","pathType":"PathPrefix","port":5555}]}]` | HTTPRoute hosts / paths configuration analogously to Ingress |
+| gateway.hosts[0] | object | `{"host":"","paths":[{"path":"/","pathType":"PathPrefix","port":5555}]}` | Hostname of HTTPRoute. By default the defaultHostname is used. |
+| gateway.hosts[0].paths | list | `[{"path":"/","pathType":"PathPrefix","port":5555}]` | Address the backend |
+| gateway.hosts[0].paths[0] | object | `{"path":"/","pathType":"PathPrefix","port":5555}` | Path to address the backend |
+| gateway.hosts[0].paths[0].pathType | string | `"PathPrefix"` | Path match type (PathPrefix or Exact) |
+| gateway.hosts[0].paths[0].port | int | `5555` | Port of service |
+| gateway.listeners | list | `[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]` | Gateway listeners (defaults to a standard HTTP listener on port 80 if empty) |
+| gateway.parentRefs | list | `[]` | Parent references for HTTPRoute (defaults to this Gateway if empty) |
+| gateway.tls | list | `[]` | TLS configuration for Gateway |
 | image.pullPolicy | string | `"IfNotPresent"` | Pull with policy |
 | image.repository | string | `"sagcr.azurecr.io/webmethods-microservicesruntime"` | Pull this image. Default is MSR from [IBM webMethods Container Registry](https://containers.webmethods.io) |
 | image.tag | string | `"10.15"` | The default value pulls latest. In PROD it is recommended to use a specific fix level. |
@@ -189,7 +205,7 @@ helm install wm-msr webmethods/microservicesruntime   \
 | microservicesruntime.licenseKeyProvided | bool | `true` | Controls wether a license key is provided or not. Set this to false if you intent to use a trial MSR image or an Image with a baked-in license file. |
 | microservicesruntime.memoryHeap.max | string | `"512M"` | Maximum of heap memory |
 | microservicesruntime.memoryHeap.min | string | `"512M"` |  |
-| microservicesruntime.properties | object | `{}` | List of application properties which are added into config map in YAML format. See [Integration Server Configuration Variables](https://documentation.softwareag.com/webmethods/integration_server/pie10-15/webhelp/pie-webhelp/index.html#page/pie-webhelp%2Fre-configuration_variables_assets.html) |
+| microservicesruntime.properties | object | `{}` | List of application properties which are added into config map in YAML format. See [Integration Server Configuration Variables](https://www.ibm.com/docs/en/webmethods-integration/wm-microservices-runtime/10.15.0?topic=guide-using-configuration-variables-templates-microservices-runtime) |
 | microservicesruntime.propertiesFile | object | `{"content":"# application properties file \n"}` | Use "flat" application properties file as generated by configuration variable templates. Note: "properties" takes precedence over the propertiesFile values. Template function,  you can reference other values using template syntax (e.g. using curly braces)  content: |    truststore.DEFAULT_JVM_TRUSTSTORE.ksPassword=$secret{TruststorePasswordSecretName}    property=value    anotherproperty=value    image={{ .Values.image.repository }} # referencing other values |
 | nameOverride | string | `""` | Overwrites Chart name of release name in workload name. As default, the workload name is release name + '-' + Chart name. The workload name is at the end release name + '-' + value of `nameOverride`. |
 | nodeSelector | object | `{}` |  |
