@@ -30,7 +30,7 @@ microservicesruntime:
         driverAlias: "{{ .Values.microservicesruntime.properties.jdbc.data.driverAlias }}"
     monproperty:
       wm:
-        # -- See [Monitor](https://documentation.softwareag.com/webmethods/monitor/wmn10-15/webhelp/wmn-webhelp/index.html#page/wmn-webhelp%2Fre-configure_monitor_properties_msr_template.html) configuration settings 
+        # -- See [Monitor](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/10.15.0?topic=cm-configuring-monitor-properties-using-msr-configuration-variables-template) configuration settings 
         monitor:
           # -- WmMonitor package connects to MWS hostname
           myWebmethodsHost:     "{{ .Values.microservicesruntime.mws.host }}"
