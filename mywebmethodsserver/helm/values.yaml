@@ -121,6 +121,49 @@ ingress:
   #    hosts:
   #      - chart-example.local
 
+# -- Gateway API Settings
+gateway:
+  # -- Enable Kubernetes Gateway API (Gateway and/or HTTPRoute)
+  enabled: false
+  # -- Controls whether to create the Gateway resource. Set to false to only create HTTPRoute referencing an existing Gateway
+  create: true
+  # -- Default hostname for Gateway and HTTPRoute
+  defaultHostname: mws.mydomain.com
+  # -- GatewayClass name (e.g. istio, envoy-gateway, cilium, contour)
+  className: ""
+  # -- Gateway annotations
+  annotations: {}
+  # -- Gateway listeners (defaults to a standard HTTP listener on port 80 if empty)
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+  # -- Parent references for HTTPRoute (defaults to this Gateway if empty)
+  parentRefs: []
+  # - name: custom-gateway
+  #   namespace: default
+  #   sectionName: http
+  # -- HTTPRoute hosts / paths configuration analogously to Ingress
+  hosts:
+    # -- Hostname of HTTPRoute. By default the defaultHostname is used.
+    - host: ""
+      # -- Address the backend
+      paths:
+        # -- Path to address the backend
+        - path: /
+          # -- Path match type (PathPrefix or Exact)
+          pathType: PathPrefix
+          # -- Port of service
+          port: 8585
+  # -- TLS configuration for Gateway
+  tls: []
+  #  - secretName: chart-example-tls
+  #    hosts:
+  #      - chart-example.local
+
 # -- Define CPU and memory resources for container
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious

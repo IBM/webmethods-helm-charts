@@ -1,0 +1,22 @@
+# Disable standard Ingress
+ingress:
+  enabled: false
+
+# Enable Kubernetes Gateway API (Gateway and HTTPRoute)
+gateway:
+  enabled: true
+  defaultHostname: mws.mydomain.com
+  className: eg
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+  hosts:
+    - host: ""
+      paths:
+        - path: /
+          pathType: PathPrefix
+          port: 8585
