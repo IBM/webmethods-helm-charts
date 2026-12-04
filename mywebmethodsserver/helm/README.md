@@ -55,6 +55,7 @@ helm install wm-mws mywebmethodsserver
 | `1.2.0` | Custom Resource objects are supported. Enhancement in job template to add `extraSpec` options. |
 | `1.3.0` | `tpl` function support added on `podAnnotation` option. |
 | `1.3.1` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
+| `1.3.2` | Fix `NOTES.txt` failing on install when `ingress.enabled=false`: replaced undefined `mywebmethodsserver.name` / `mywebmethodsserver.fullname` helpers with `common.names.name` / `common.names.fullname`. Ingress URL in `NOTES.txt` now falls back to `ingress.defaultHostname` like the Ingress itself, instead of printing `http:///`. Fix `helm lint` YAML parse error in `ingress.yaml` (document separator merged with `apiVersion`). |
 | `1.4.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 ## Values
