@@ -31,6 +31,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | Use-case | Description |
 |-----|------|
 | [post-init](../examples/post-init/README.md) | Post-initialize UM server deployment |
+| [um-gateway](../examples/um-gateway/README.md) | Expose Universal Messaging using Kubernetes Gateway API (Gateways and HTTPRoutes) |
 
 ## Install Universal Messaging Release
 
@@ -74,7 +75,7 @@ helm install um webmethods/universalmessaging
 | `1.4.2` | Added annotations to services |
 | `1.4.3` | Added templates (tpl) for image rendering to allow re-use of image repo and tag in values files. |
 | `1.4.4` | Added templates (tpl) for Job names, to allow re-running jobs based on dynamic job names |
-
-
+| `1.4.5` | Added loadbalancer source ranges in services. |
+| `1.5.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 
 {{ template "chart.valuesSection" . }}

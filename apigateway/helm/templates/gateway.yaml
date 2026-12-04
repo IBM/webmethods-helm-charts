@@ -1,0 +1,167 @@
+# /*
+#  * Copyright (c) 2024 IBM Corporation
+#  *
+#  * SPDX-License-Identifier: Apache-2.0
+#  *
+#  *   Licensed under the Apache License, Version 2.0 (the "License");
+#  *   you may not use this file except in compliance with the License.
+#  *   You may obtain a copy of the License at
+#  *
+#  *       http://www.apache.org/licenses/LICENSE-2.0
+#  *
+#  *   Unless required by applicable law or agreed to in writing, software
+#  *   distributed under the License is distributed on an "AS IS" BASIS,
+#  *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+#  *   See the License for the specific language governing permissions and
+#  *   limitations under the License.
+#  *
+#  */
+
+{{- $labels := include "common.labels.standard" . -}}
+{{- range $name, $gw := .Values.gateways -}}
+{{- if $gw.enabled -}}
+{{- $apigwname := (include "common.names.fullname" $) -}}
+{{- $gwFullName := printf "%s-%s" $apigwname $name -}}
+{{- $defaultDomain := (default "my-domain.com" (and $.Values.gateway $.Values.gateway.defaultDomain)) -}}
+{{- $defaultHost := default (printf "%s-%s.%s" $apigwname $name $defaultDomain) $gw.defaultHost -}}
+{{- $svcName := default (printf "%s-%s" $apigwname $name) $gw.svcName -}}
+{{- $defaultPort := 80 -}}
+{{- if eq $name "ui" -}}
+  {{- $defaultPort = $.Values.apigw.uiPort -}}
+{{- else if eq $name "rt" -}}
+  {{- $defaultPort = $.Values.apigw.runtimePort -}}
+{{- else if eq $name "admin" -}}
+  {{- $defaultPort = $.Values.apigw.adminPort -}}
+{{- else if eq $name "grpc" -}}
+  {{- $defaultPort = $.Values.apigw.grpcPort -}}
+{{- else if eq $name "external" -}}
+  {{- $defaultPort = $.Values.apigw.runtimeExternalPort -}}
+{{- end -}}
+{{- $port := default $defaultPort $gw.svcPort -}}
+{{- $createGateway := true -}}
+{{- if hasKey $gw "create" -}}
+  {{- $createGateway = $gw.create -}}
+{{- else if and $.Values.gateway (hasKey $.Values.gateway "create") -}}
+  {{- $createGateway = $.Values.gateway.create -}}
+{{- end -}}
+{{- if $createGateway }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: {{ default $gwFullName $gw.gatewayName }}
+  labels:
+    {{- $labels | nindent 4 }}
+    {{- with $.Values.extraLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with or $gw.annotations (and $.Values.gateway $.Values.gateway.annotations) }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  gatewayClassName: {{ default (default "eg" (and $.Values.gateway $.Values.gateway.className)) $gw.className }}
+  listeners:
+    {{- if or $gw.listeners (and $.Values.gateway $.Values.gateway.listeners) }}
+    {{- range (default $.Values.gateway.listeners $gw.listeners) }}
+    - name: {{ .name }}
+      port: {{ .port }}
+      protocol: {{ .protocol | default "HTTP" }}
+      {{- with .hostname }}
+      hostname: {{ . }}
+      {{- end }}
+      {{- with .allowedRoutes }}
+      allowedRoutes:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .tls }}
+      tls:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- end }}
+    {{- else }}
+    - name: http
+      port: 80
+      protocol: HTTP
+      allowedRoutes:
+        namespaces:
+          from: Same
+    {{- end }}
+    {{- if $gw.tls }}
+    {{- range $index, $tls := $gw.tls }}
+    {{- $tlsHosts := $tls.hosts }}
+    {{- if not $tlsHosts }}
+      {{- $tlsHosts = list $defaultHost }}
+    {{- end }}
+    {{- range $tlsHosts }}
+    - name: https-{{ $index }}
+      port: 443
+      protocol: HTTPS
+      hostname: {{ . | quote }}
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: {{ default (printf "%s-%s-%s" $apigwname "tls" $name) $tls.secretName }}
+      allowedRoutes:
+        namespaces:
+          from: Same
+    {{- end }}
+    {{- end }}
+    {{- end }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ default $gwFullName $gw.httpRouteName }}
+  labels:
+    {{- $labels | nindent 4 }}
+    {{- with $.Values.extraLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- with or $gw.annotations (and $.Values.gateway $.Values.gateway.annotations) }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    {{- if or $gw.parentRefs (and $.Values.gateway $.Values.gateway.parentRefs) }}
+    {{- toYaml (default $.Values.gateway.parentRefs $gw.parentRefs) | nindent 4 }}
+    {{- else }}
+    - name: {{ default $gwFullName $gw.gatewayName }}
+      {{- with $gw.sectionName }}
+      sectionName: {{ . }}
+      {{- end }}
+    {{- end }}
+  {{- if or $gw.hostnames $gw.hosts }}
+  hostnames:
+    {{- if $gw.hostnames }}
+    {{- range $gw.hostnames }}
+    - {{ . | quote }}
+    {{- end }}
+    {{- else }}
+    {{- range $gw.hosts }}
+    {{- if not .noHost }}
+    - {{ default $defaultHost .host | quote }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  {{- end }}
+  rules:
+    {{- if $gw.rules }}
+    {{- toYaml $gw.rules | nindent 4 }}
+    {{- else }}
+    {{- range $rules := $gw.hosts }}
+      {{- range $paths := $rules.paths }}
+    - matches:
+        - path:
+            type: {{ if eq ($paths.pathType | default "PathPrefix") "Prefix" }}PathPrefix{{ else }}{{ $paths.pathType | default "PathPrefix" }}{{ end }}
+            value: {{ $paths.path | default "/" }}
+      backendRefs:
+        - name: {{ $svcName }}
+          port: {{ default $port $paths.port }}
+      {{- end }}
+    {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}

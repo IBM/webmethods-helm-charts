@@ -142,6 +142,10 @@ spec:
             securityContext:
               {{- tpl (toYaml .) $context  | nindent 14 }}
             {{- end }}
+            {{- with .Values.elasticsearch.defaultNodeSet.extraEnv }}
+            env:
+              {{- tpl (toYaml .) $context  | nindent 14 }}
+            {{- end }}
           volumes:
             {{- if .Values.elasticsearch.defaultNodeSet.extraVolumes }}
             {{- tpl ( toYaml .Values.elasticsearch.defaultNodeSet.extraVolumes ) $ | nindent 12 }}
