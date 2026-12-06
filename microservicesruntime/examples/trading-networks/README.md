@@ -72,7 +72,7 @@ jdbcfunc.TN.connPoolAlias=tn
 
 ## TN Configuration for Containers
 
-To configure TN at IS/MSR container, you can setup appropriated `application.properties` in `values.yaml` (how described [here](https://documentation.softwareag.com/webmethods/trading_networks/otn10-15/webhelp/otn-webhelp/#page/otn-webhelp%2Fto-tn_4.html%23)). The [available TN properties](https://documentation.softwareag.com/webmethods/trading_networks/otn10-15/webhelp/otn-webhelp/#page/otn-webhelp%2Fto-app_tn_config_props.html%23) must have the `tnProperty` prefix that IS/MSR (with MSR License) call pull these at startup time.
+To configure TN at IS/MSR container, you can setup appropriated `application.properties` in `values.yaml` (how described [here](https://www.ibm.com/docs/en/webmethods-b2b/trading-networks/10.15.0?topic=networks-trading-microservices-runtime)). The [available TN properties](https://www.ibm.com/docs/en/webmethods-b2b/trading-networks/10.15.0?topic=networks-configuration-properties) must have the `tnProperty` prefix that IS/MSR (with MSR License) call pull these at startup time.
 
 ## TN Server @ Cluster
 

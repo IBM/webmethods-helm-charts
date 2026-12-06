@@ -92,7 +92,7 @@ microservicesruntime:
 
     monproperty:
       wm:
-        # -- See [Monitor](https://documentation.softwareag.com/webmethods/monitor/wmn10-15/webhelp/wmn-webhelp/index.html#page/wmn-webhelp%2Fre-configure_monitor_properties_msr_template.html) configuration settings 
+        # -- See [Monitor](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/10.15.0?topic=cm-configuring-monitor-properties-using-msr-configuration-variables-template) configuration settings 
         monitor:
           # -- WmMonitor package connects to MWS hostname
           myWebmethodsHost:     "{{ .Values.microservicesruntime.mws.host }}"
@@ -103,7 +103,7 @@ microservicesruntime:
 
     peproperty:
       watt:
-        # -- See [Process Engine](https://documentation.softwareag.com/webmethods/process_engine/wpe10-15/webhelp/wpe-webhelp/index.html#page/wpe-webhelp%2Fto-configuring_monitoring_8.html) configuration settings 
+        # -- See [Process Engine](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=configuring-monitoring-process-engine) configuration settings 
         prt:
           # --  Process Engine connect to UM URL
           optimizeBrokerURL: "{{ .Values.microservicesruntime.um.url }}"

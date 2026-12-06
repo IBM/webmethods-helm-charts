@@ -1,6 +1,6 @@
 # UM Deployment with Post-Initialization
 
-This example starts a post-initialization job to configure UM after release installation. The job is starting on Helm installation hooks `post-install` and `post-upgrade` and uses the UM administration tool [runUMTool.sh](https://documentation.softwareag.com/universal_messaging/num10-15/webhelp/num-webhelp/index.html#page/num-webhelp%2Fto-title_clu_administration_tools.html%23).
+This example starts a post-initialization job to configure UM after release installation. The job is starting on Helm installation hooks `post-install` and `post-upgrade` and uses the UM administration tool [runUMTool.sh](https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/10.15.0?topic=guide-command-line-administration-tools).
 
 ## Prerequisites
 
@@ -25,7 +25,7 @@ helm install um webmethods/universalmessaging -f values.yaml
 | jobs[0].annotations."helm.sh/hook" | string | `"post-install,post-upgrade"` |  |
 | jobs[0].annotations."helm.sh/hook-delete-policy" | string | `"hook-succeeded"` |  |
 | jobs[0].annotations."helm.sh/hook-weight" | string | `"0"` |  |
-| jobs[0].args | list | `["-c","echo Deploying Assets in UM [$DEPLOYMENT] ...; runUMTool.sh CreateConnectionFactory -rname=nsp://$DEPLOYMENT:9000 -factoryname=local_um -factorytype=default -connectionurl=nsp://$DEPLOYMENT:9000 -durabletype=S"]` | Shell script to deploy / create assets in UM using [runUMTool.sh](https://documentation.softwareag.com/universal_messaging/num10-15/webhelp/num-webhelp/index.html#page/num-webhelp%2Fto-title_clu_administration_tools.html%23) The following sample creates a Connection Factory using environment variable `$DEPLOYMENT` to reach the UM host.  |
+| jobs[0].args | list | `["-c","echo Deploying Assets in UM [$DEPLOYMENT] ...; runUMTool.sh CreateConnectionFactory -rname=nsp://$DEPLOYMENT:9000 -factoryname=local_um -factorytype=default -connectionurl=nsp://$DEPLOYMENT:9000 -durabletype=S"]` | Shell script to deploy / create assets in UM using [runUMTool.sh](https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/10.15.0?topic=guide-command-line-administration-tools) The following sample creates a Connection Factory using environment variable `$DEPLOYMENT` to reach the UM host.  |
 | jobs[0].command[0] | string | `"/bin/bash"` |  |
 | jobs[0].image.repository | string | `"sagcr.azurecr.io/universalmessaging-tools"` |  |
 | jobs[0].image.tag | float | `10.15` |  |
