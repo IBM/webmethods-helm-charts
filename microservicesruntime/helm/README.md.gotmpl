@@ -124,5 +124,6 @@ helm install wm-msr webmethods/microservicesruntime   \
 | `1.5.0` | Option `securityContext` and `podSecurityContext` for jobs are added. |
 | `1.5.1` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
 | `1.6.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
+| `1.6.1` | Added `podAnnotations` for Jobs and CronJobs, and `tpl` support for `job.name`, `job.image`, and `job.annotations`. |
 
 {{ template "chart.valuesSection" . }}

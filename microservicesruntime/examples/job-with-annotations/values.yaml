@@ -1,0 +1,25 @@
+jobs:
+  # -- Run a post-deployment check job with custom job and pod annotations
+  - name: post-deployment-check
+    annotations:
+      # -- Job-level annotations (e.g. Helm hooks, ArgoCD tracking, metadata)
+      helm.sh/hook: post-install,post-upgrade
+      helm.sh/hook-weight: "1"
+      helm.sh/hook-delete-policy: hook-succeeded
+    podAnnotations:
+      # -- Pod-level annotations (e.g. secrets injection, mesh sidecars, monitoring)
+      vault.hashicorp.com/agent-inject: "true"
+      vault.hashicorp.com/role: "{{ include \"common.names.fullname\" . }}-job"
+      linkerd.io/inject: "disabled"
+    image:
+      repository: curlimages/curl
+      tag: latest
+    imagePullPolicy: IfNotPresent
+    restartPolicy: Never
+    command: ["/bin/sh"]
+    args:
+      - -c
+      - >-
+          echo "Checking health for [${DEPLOYMENT}] ...";
+          curl -sf http://${DEPLOYMENT}:5555/health/liveness || exit 1;
+          echo "Health check succeeded."

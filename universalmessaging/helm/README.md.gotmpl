@@ -77,5 +77,6 @@ helm install um webmethods/universalmessaging
 | `1.4.4` | Added templates (tpl) for Job names, to allow re-running jobs based on dynamic job names |
 | `1.4.5` | Added loadbalancer source ranges in services. |
 | `1.5.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
+| `1.5.1` | Added `podAnnotations` for Jobs and CronJobs, and `tpl` evaluation for `job.annotations`. |
 
 {{ template "chart.valuesSection" . }}
