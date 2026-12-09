@@ -1,0 +1,28 @@
+jobs:
+  # -- Run a scheduled housekeeping CronJob with custom metadata and pod annotations
+  - name: scheduled-cleanup
+    schedule: "0 2 * * *"
+    timeZone: "Europe/Berlin"
+    successfulJobsHistoryLimit: 3
+    failedJobsHistoryLimit: 1
+    annotations:
+      # -- CronJob-level annotations (e.g. description, ownership, monitoring)
+      description: "Nightly housekeeping and log cleanup job for MSR"
+      app.kubernetes.io/managed-by: "{{ .Release.Service }}"
+    podAnnotations:
+      # -- Pod-level annotations (e.g. sidecar control, metrics/logs scraping)
+      sidecar.istio.io/inject: "false"
+      fluentbit.io/exclude: "true"
+      prometheus.io/scrape: "false"
+    image:
+      repository: curlimages/curl
+      tag: latest
+    imagePullPolicy: IfNotPresent
+    restartPolicy: Never
+    command: ["/bin/sh"]
+    args:
+      - -c
+      - >-
+          echo "Starting scheduled maintenance for [${DEPLOYMENT}] ...";
+          curl -sf http://${DEPLOYMENT}:5555/health/ping || echo "Warning: ping endpoint unreachable";
+          echo "Maintenance finished."
