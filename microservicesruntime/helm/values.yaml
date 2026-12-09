@@ -6,6 +6,28 @@ replicaCount: 1
 # -- StatefulSet or Deployment. You should only change this if you require Client Side queuing (CSQ) or functionality in IS which requires stable hostnames and filesystems. Default is false => Deployment. Keep in mind, you must disable CSQ on each webMethods messaging and JMS connection if you don't use stateful-sets. See examples in Process Engine deployment for disableing CSQ.
 statefulSet: false
 
+# -- Optional StatefulSet settings; omitted fields preserve Kubernetes defaults.
+statefulSetOptions: {}
+#  podManagementPolicy: Parallel
+#  updateStrategy: {type: OnDelete}
+#  persistentVolumeClaimRetentionPolicy: {whenDeleted: Retain, whenScaled: Retain}
+# -- Create a governing headless Service using the existing serviceName value.
+headlessService:
+  enabled: false
+  publishNotReadyAddresses: true
+# -- Private per-replica endpoints. Ports are Kubernetes ServicePort objects.
+replicaServices:
+  enabled: false
+  publishNotReadyAddresses: false
+  ports: []
+  # - {name: deployer, port: 5560, targetPort: deployer}
+  routes:
+    enabled: false
+    parentRefs: []
+    # One unique hostname per ordinal, in ascending ordinal order.
+    hostnames: []
+    port: 5560
+
 image:
   # -- Pull this image. Default is MSR from [IBM webMethods Container Registry](https://containers.webmethods.io)
   repository: "sagcr.azurecr.io/webmethods-microservicesruntime"

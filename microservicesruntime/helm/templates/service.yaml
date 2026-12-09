@@ -28,6 +28,9 @@ metadata:
     {{- end }}
 spec:
   type: {{ .Values.service.type }}
+  {{- if hasKey .Values.service "publishNotReadyAddresses" }}
+  publishNotReadyAddresses: {{ .Values.service.publishNotReadyAddresses }}
+  {{- end }}
   ports:
   - port: {{ int .Values.microservicesruntime.httpPort }}
     protocol: TCP
@@ -50,5 +53,8 @@ spec:
     {{- if (eq .Values.service.type "ClusterIP") }}
     nodePort: null
     {{- end }}
+  {{- with .Values.service.extraPorts }}
+    {{- toYaml . | nindent 2 }}
+  {{- end }}
   selector:
     {{- include "common.labels.matchLabels" . | nindent 4 }}
