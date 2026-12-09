@@ -124,6 +124,7 @@ helm install wm-msr webmethods/microservicesruntime   \
 | `1.5.0` | Option `securityContext` and `podSecurityContext` for jobs are added. |
 | `1.5.1` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
 | `1.6.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
+| `1.7.0` | Added support for hybrid stateful deployments for webMethods Deployer usage. |
 
 ## Values
 
@@ -160,6 +161,7 @@ helm install wm-msr webmethods/microservicesruntime   \
 | gateway.listeners | list | `[{"allowedRoutes":{"namespaces":{"from":"Same"}},"name":"http","port":80,"protocol":"HTTP"}]` | Gateway listeners (defaults to a standard HTTP listener on port 80 if empty) |
 | gateway.parentRefs | list | `[]` | Parent references for HTTPRoute (defaults to this Gateway if empty) |
 | gateway.tls | list | `[]` | TLS configuration for Gateway |
+| headlessService | object | `{"enabled":false,"publishNotReadyAddresses":true}` | Create a governing headless Service using the existing serviceName value. |
 | image.pullPolicy | string | `"IfNotPresent"` | Pull with policy |
 | image.repository | string | `"sagcr.azurecr.io/webmethods-microservicesruntime"` | Pull this image. Default is MSR from [IBM webMethods Container Registry](https://containers.webmethods.io) |
 | image.tag | string | `"10.15"` | The default value pulls latest. In PROD it is recommended to use a specific fix level. |
@@ -226,6 +228,7 @@ helm install wm-msr webmethods/microservicesruntime   \
 | prometheus | object | `{"interval":"10s","path":"/metrics","port":"5555","scheme":"http","scrape":"true","scrapeTimeout":"10s"}` | Define values for Prometheus Operator to scrap metrics via annotation or ServiceMonitor. |
 | readinessProbe | object | `{"failureThreshold":3,"httpGet":{"path":"/health/readiness","port":"http"},"initialDelaySeconds":0,"periodSeconds":15,"successThreshold":1,"timeoutSeconds":30}` | Configure readiness probe |
 | replicaCount | int | `1` | Number of replicates in Deployment |
+| replicaServices | object | `{"enabled":false,"ports":[],"publishNotReadyAddresses":false,"routes":{"enabled":false,"hostnames":[],"parentRefs":[],"port":5560}}` | Private per-replica endpoints. Ports are Kubernetes ServicePort objects. |
 | resources | object | `{}` |  |
 | secretMounts | list | `[]` | Secret mounts, A list of secrets and their paths to mount inside the pod |
 | secretVolumes | list | `[]` | Secret volumes, A list of secrets |
@@ -238,6 +241,7 @@ helm install wm-msr webmethods/microservicesruntime   \
 | serviceMonitor | object | `{"enabled":false}` | Create and enable ServiceMonitor. The default is `false`. |
 | startupProbe | object | `{"failureThreshold":60,"periodSeconds":30,"tcpSocket":{"port":"http"}}` | startup probe for container |
 | statefulSet | bool | `false` | StatefulSet or Deployment. You should only change this if you require Client Side queuing (CSQ) or functionality in IS which requires stable hostnames and filesystems. Default is false => Deployment. Keep in mind, you must disable CSQ on each webMethods messaging and JMS connection if you don't use stateful-sets. See examples in Process Engine deployment for disableing CSQ. |
+| statefulSetOptions | object | `{}` | Optional StatefulSet settings; omitted fields preserve Kubernetes defaults. |
 | terminationGracePeriodSeconds | int | `30` | Define the time (in seconds) the pod has to shut down gracefully after receiving a termination signal before it's forcibly killed.  |
 | tolerations | list | `[]` |  |
 | topologySpreadConstraints | object | `{}` | Set MSR and Nginx Pod topology spread constraints. You can use templates inside because `tpl` function is called for rendering. ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/#spread-constraints-for-pods  |

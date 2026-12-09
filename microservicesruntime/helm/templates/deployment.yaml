@@ -32,6 +32,19 @@ spec:
   {{- end }}
   {{- if .Values.statefulSet }}
   serviceName: {{ .Values.serviceName | default (printf "msr-%s" (.Release.Name) ) }}
+  {{- with .Values.statefulSetOptions }}
+  {{- with .podManagementPolicy }}
+  podManagementPolicy: {{ . | quote }}
+  {{- end }}
+  {{- with .updateStrategy }}
+  updateStrategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with .persistentVolumeClaimRetentionPolicy }}
+  persistentVolumeClaimRetentionPolicy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- end }}
   {{- end }}
   selector:
     matchLabels:

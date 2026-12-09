@@ -1,0 +1,29 @@
+# Apply after values.yaml on a fresh installation. Existing StatefulSets may need recreation.
+statefulSetOptions:
+  podManagementPolicy: Parallel
+  updateStrategy:
+    type: OnDelete
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+headlessService:
+  enabled: true
+replicaServices:
+  enabled: true
+  publishNotReadyAddresses: true
+  ports:
+    - name: deployer
+      port: 5560
+      targetPort: deployer
+      protocol: TCP
+  routes:
+    enabled: false
+    # Enable only with an authenticated/private Gateway and suitable network policy.
+    parentRefs:
+      - name: private-deployment-gateway
+        sectionName: https
+    hostnames:
+      - msr-0.deploy.example.invalid
+      - msr-1.deploy.example.invalid
+      - msr-2.deploy.example.invalid
+    port: 5560

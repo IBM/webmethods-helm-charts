@@ -1,0 +1,102 @@
+{{- $cfg := .Values.replicaServices }}
+{{- $head := .Values.headlessService }}
+{{- if or $cfg.enabled $head.enabled }}
+{{- if not .Values.statefulSet }}
+{{- fail "replicaServices and headlessService require statefulSet=true" }}
+{{- end }}
+{{- end }}
+{{- $name := include "common.names.fullname" . }}
+{{- if $head.enabled }}
+{{- $governing := .Values.serviceName | default (printf "msr-%s" .Release.Name) }}
+{{- if eq $governing $name }}
+{{- fail "headless Service name must differ from runtime Service name; set serviceName on initial installation" }}
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $governing }}
+  labels:
+    {{- include "common.labels.standard" . | nindent 4 }}
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: {{ $head.publishNotReadyAddresses }}
+  ports:
+    - name: http
+      port: {{ int .Values.microservicesruntime.httpPort }}
+      targetPort: http
+  selector:
+    {{- include "common.labels.matchLabels" . | nindent 4 }}
+{{- end }}
+{{- if $cfg.enabled }}
+{{- if .Values.autoscaling.enabled }}
+{{- fail "replicaServices requires autoscaling.enabled=false" }}
+{{- end }}
+{{- if not $cfg.ports }}
+{{- fail "replicaServices.ports must contain at least one ServicePort" }}
+{{- end }}
+{{- $count := int .Values.replicaCount }}
+{{- if $cfg.routes.enabled }}
+{{- if not $cfg.routes.parentRefs }}
+{{- fail "replicaServices.routes.parentRefs must reference an existing private Gateway" }}
+{{- end }}
+{{- if ne (len $cfg.routes.hostnames) $count }}
+{{- fail "replicaServices.routes.hostnames must contain one hostname per replica" }}
+{{- end }}
+{{- if ne (len (uniq $cfg.routes.hostnames)) $count }}
+{{- fail "replicaServices.routes.hostnames must be unique" }}
+{{- end }}
+{{- $found := false }}
+{{- range $cfg.ports }}
+{{- if eq (int .port) (int $cfg.routes.port) }}
+{{- $found = true }}
+{{- end }}
+{{- end }}
+{{- if not $found }}
+{{- fail "replicaServices.routes.port must match a replica Service port" }}
+{{- end }}
+{{- end }}
+{{- range $ordinal := until $count }}
+{{- $pod := printf "%s-%d" $name $ordinal }}
+{{- $endpoint := printf "%s-deploy" $pod }}
+{{- if gt (len $endpoint) 63 }}
+{{- fail "replica endpoint name too long; shorten fullnameOverride" }}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $endpoint }}
+  labels:
+    {{- include "common.labels.standard" $ | nindent 4 }}
+spec:
+  type: ClusterIP
+  publishNotReadyAddresses: {{ $cfg.publishNotReadyAddresses }}
+  ports:
+    {{- toYaml $cfg.ports | nindent 4 }}
+  selector:
+    {{- include "common.labels.matchLabels" $ | nindent 4 }}
+    statefulset.kubernetes.io/pod-name: {{ $pod | quote }}
+{{- if $cfg.routes.enabled }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $endpoint }}
+  labels:
+    {{- include "common.labels.standard" $ | nindent 4 }}
+spec:
+  parentRefs:
+    {{- toYaml $cfg.routes.parentRefs | nindent 4 }}
+  hostnames:
+    - {{ index $cfg.routes.hostnames $ordinal | quote }}
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: {{ $endpoint }}
+          port: {{ int $cfg.routes.port }}
+{{- end }}
+{{- end }}
+{{- end }}

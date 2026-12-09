@@ -1,0 +1,12 @@
+FROM registry.access.redhat.com/ubi9/ubi:latest
+
+USER 0
+RUN dnf install -y --setopt=install_weak_deps=False rsync \
+    && dnf clean all \
+    && rm -rf /var/cache/dnf
+
+COPY synchronize-release.sh /usr/local/bin/synchronize-release
+RUN chmod 0555 /usr/local/bin/synchronize-release
+
+USER 1724:1724
+ENTRYPOINT ["/usr/local/bin/synchronize-release"]
