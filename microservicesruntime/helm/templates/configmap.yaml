@@ -34,66 +34,6 @@ data:
     {{ printf "%s" (tpl .Values.microservicesruntime.propertiesFile.content .) | nindent 4 }}
     {{- end }}
   application.properties: |
-    {{- $context := . }}
-    {{- range $key, $value := .Values.microservicesruntime.properties }}
-      {{- if kindIs "map" $value -}}
-        {{- $top:=$key -}}
-        {{- range $key, $value := $value -}}
-          {{- if kindIs "map" $value -}}
-            {{- $top2:=$key -}}
-            {{- range $key, $value := $value -}}
-              {{- if kindIs "map" $value -}}
-                {{- $top3:=$key -}}
-                {{- range $key, $value := $value -}}
-                  {{- if kindIs "map" $value -}}
-                    {{- $top4:=$key -}}
-                    {{- range $key, $value := $value -}}
-                      {{- if kindIs "map" $value -}}
-                        {{- $top5:=$key -}}
-                        {{- range $key, $value := $value -}}
-                          {{- if kindIs "map" $value -}}
-                            {{- $top6:=$key -}}
-                            {{- range $key, $value := $value -}}
-                              {{- if kindIs "map" $value -}}
-                                {{- $top7:=$key -}}
-                                {{- range $key, $value := $value -}}
-                                  {{- if kindIs "map" $value -}}
-                                    {{- $top8:=$key -}}
-                                    {{- range $key, $value := $value -}}
-                                      {{- if kindIs "map" $value -}}
-                                        {{- else -}}
-                                          {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $top3 }}.{{ $top4 }}.{{ $top5 }}.{{ $top6 }}.{{ $top7 }}.{{ $top8 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-                                      {{- end -}}                                
-                                    {{- end -}}                                
-                                  {{- else -}}
-                                    {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $top3 }}.{{ $top4 }}.{{ $top5 }}.{{ $top6 }}.{{ $top7 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-                                  {{- end -}}                                
-                                {{- end -}}
-                              {{- else -}}
-                                {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $top3 }}.{{ $top4 }}.{{ $top5 }}.{{ $top6 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-                              {{- end -}}
-                            {{- end -}}
-                          {{- else -}}
-                            {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $top3 }}.{{ $top4 }}.{{ $top5 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-                          {{- end -}}
-                        {{- end -}}
-                      {{- else -}}
-                        {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $top3 }}.{{ $top4 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-                      {{- end -}}
-                    {{- end -}}
-                  {{- else -}}
-                    {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $top3 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-                  {{- end -}}
-                {{- end -}}
-              {{- else -}}
-                {{ printf "\n" }}{{ $top | indent 4 }}.{{ $top2 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-              {{- end -}}
-            {{- end -}}
-          {{- else -}}
-            {{ printf "\n" }}{{ $top | indent 4 }}.{{ $key }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-          {{- end -}}
-        {{- end -}}
-      {{- else -}}
-        {{ printf "\n" }}{{ $key | indent 4 }}={{- if typeIs "string" $value }}{{ tpl $value $context -}}{{- else }}{{ tpl ($value | toYaml) $context -}}{{- end }}
-      {{- end -}}
-    {{- end -}}
+    {{- if .Values.microservicesruntime.properties -}}
+    {{ include "microservicesruntime.properties.flatten" (dict "root" .Values.microservicesruntime.properties "prefix" "" "context" .) | nindent 4 }}
+    {{- end }}
