@@ -12,23 +12,19 @@ helm repo add webmethods https://ibm.github.io/webmethods-helm-charts/charts
 
 To list the content of repository, type `helm search repo webmethods`
 
-```
-NAME                                    CHART VERSION   APP VERSION     DESCRIPTION
-webmethods/mywebmethodsserver           1.4.0           10.15           My webMethods Server (MWS) Helm Chart for Kuber...
-webmethods/apicontrolplane              1.2.0           11.1            API Control Plane Helm Chart for Kubernetes
-webmethods/apigateway                   3.16.0          10.15           API Gateway Helm Chart for Kubernetes
-webmethods/common                       2.0.0           1.0.0           A Library Helm Chart for grouping common logic ...
-webmethods/developerportal              1.1.0           10.15           webMethods Developer Portal Helm Chart for Kube...
-webmethods/microservicesruntime         1.6.0           10.15           Microservices Runtime (MSR) Helm Chart for Kube...
-webmethods/terracottabigmemorymax       1.4.0           4.4.0           Terracotta BigMemory Max Helm Chart for Kubernetes
-webmethods/terracottabigmemorymax       2.1.1           4.5.0           Terracotta BigMemory Max Helm Chart for Kubernetes
-webmethods/terracottabigmemorymax       3.0.0           4.5.1           Terracotta BigMemory Max Helm Chart for Kubernetes
-webmethods/terracotta                   1.0.0           < 11.1.0.12     Terracotta Helm Chart for Kubernetes
-webmethods/terracotta                   2.0.0           >= 11.1.0.12    Terracotta Helm Chart for Kubernetes
-webmethods/terracotta                   3.1.0           12.x            Terracotta Helm Chart for Kubernetes
-webmethods/universalmessaging           1.5.0           10.15           Universal Messaging (UM) Helm Chart for Kubernetes
-webmethods/apianalyticstore             1.0.0           1.0             API Analytics Store Helm Chart for Kubernetes
-```
+
+## Available Charts
+
+| Chart | Latest Chart Version | Minimum App Version | Description |
+| :--- | :---: | :---: | :--- |
+| [apigateway](apigateway/helm/README.md) | ![apigateway](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.apigateway%5B0%5D.version&label=version&color=blue) | ![apigateway](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.apigateway%5B0%5D.appVersion&label=app&color=green) | API Gateway |
+| [microservicesruntime](microservicesruntime/helm/README.md) | ![microservicesruntime](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.microservicesruntime%5B0%5D.version&label=version&color=blue) | ![microservicesruntime](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.microservicesruntime%5B0%5D.appVersion&label=app&color=green) | Microservices Runtime (MSR) |
+| [universalmessaging](universalmessaging/helm/README.md) | ![universalmessaging](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.universalmessaging%5B0%5D.version&label=version&color=blue) | ![universalmessaging](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.universalmessaging%5B0%5D.appVersion&label=app&color=green) | Universal Messaging (UM) |
+| [apicontrolplane](apicontrolplane/helm/README.md) | ![apicontrolplane](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.apicontrolplane%5B0%5D.version&label=version&color=blue) | ![apicontrolplane](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.apicontrolplane%5B0%5D.appVersion&label=app&color=green) | API Control Plane |
+| [developerportal](developerportal/helm/README.md) | ![developerportal](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.developerportal%5B0%5D.version&label=version&color=blue) | ![developerportal](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.developerportal%5B0%5D.appVersion&label=app&color=green) | Developer Portal |
+| [mywebmethodsserver](mywebmethodsserver/helm/README.md) | ![mywebmethodsserver](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.mywebmethodsserver%5B0%5D.version&label=version&color=blue) | ![mywebmethodsserver](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.mywebmethodsserver%5B0%5D.appVersion&label=app&color=green) | My webMethods Server (MWS) |
+| [apianalyticstore](apianalyticstore/helm/README.md) | ![apianalyticstore](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.apianalyticstore%5B0%5D.version&label=version&color=blue) | ![apianalyticstore](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fibm.github.io%2Fwebmethods-helm-charts%2Fcharts%2Findex.yaml&query=%24.entries.apianalyticstore%5B0%5D.appVersion&label=app&color=green) | API Analytics Store |
+
 
 - ⚠️ `terracottabigmemorymax` was moved to [https://containers.webmethods.io/charts](https://containers.webmethods.io/charts)
 - ⚠️ `terracotta` was moved to [https://containers.webmethods.io/charts](https://containers.webmethods.io/charts)
