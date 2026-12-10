@@ -126,5 +126,6 @@ helm install wm-msr webmethods/microservicesruntime   \
 | `1.6.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
 | `1.6.1` | Added `podAnnotations` for Jobs and CronJobs, and `tpl` support for `job.name`, `job.image`, and `job.annotations`. |
 | `1.7.0` | Added support for hybrid stateful deployments for webMethods Deployer usage. |
+| `1.7.1` | Refactored `application.properties` generation in ConfigMap with recursive helper template for arbitrary nesting depth. |
 
 {{ template "chart.valuesSection" . }}

@@ -1,0 +1,53 @@
+microservicesruntime:
+  # -- Configure MSR application.properties using structured YAML hierarchy
+  properties:
+    user:
+      Administrator:
+        # -- Set Administrator password using environment variable reference
+        password: "$env{ADMIN_PASSWORD}"
+
+    settings:
+      watt:
+        net:
+          # -- Dynamically resolve localhost and scheduler hostname to Helm deployment name
+          localhost: '{{ include "common.names.fullname" . }}'
+          default:
+            accept: json
+            content-type: json
+        server:
+          # -- Server performance and thread pool settings
+          threadPool: 750
+          saveConfigFiles: false
+          pipeline:
+            processor: false
+          http:
+            returnException: messageOnly
+          scheduler:
+            logical:
+              hostname: '{{ include "common.names.fullname" . }}'
+          # -- Log rotation and file retention settings
+          audit:
+            logFilesToKeep: 1
+          serverlogFilesToKeep: 1
+          stats:
+            logFilesToKeep: 1
+
+    statisticsdatacollector:
+      monitorConfig:
+        enabled: false
+
+    # -- Messaging connection configuration (Universal Messaging)
+    messaging:
+      IS_UM_CONNECTION:
+        enabled: true
+        type: UM
+        default: true
+        enableRequestReply: false
+        useCSQ: false
+        url: "nsp://wm-realm-um:9000"
+
+    # -- JMS connection configuration
+    jms:
+      DEFAULT_IS_JMS_CONNECTION:
+        enabled: true
+        csqSize: 0

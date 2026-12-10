@@ -85,3 +85,27 @@ Create the name of the license config map
 {{- define "microservicesruntime.licenseConfigMapName" -}}
 {{- default ( printf "%s-%s" (include "common.names.fullname" .) "-license") .Values.microservicesruntime.licenseConfigMap }}
 {{- end }}
+
+{{/*
+Recursively flattens a nested map into dot-notation properties.
+*/}}
+{{- define "microservicesruntime.properties.flatten" -}}
+  {{- $root := .root -}}
+  {{- $prefix := .prefix -}}
+  {{- $context := .context -}}
+  {{- range $key, $value := $root -}}
+    {{- $fullKey := $key -}}
+    {{- if $prefix -}}
+      {{- $fullKey = printf "%s.%s" $prefix $key -}}
+    {{- end -}}
+    {{- if kindIs "map" $value -}}
+      {{- include "microservicesruntime.properties.flatten" (dict "root" $value "prefix" $fullKey "context" $context) -}}
+    {{- else -}}
+      {{- if typeIs "string" $value -}}
+        {{- printf "%s=%s\n" $fullKey (tpl $value $context) -}}
+      {{- else -}}
+        {{- printf "%s=%s\n" $fullKey (tpl ($value | toYaml) $context) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
