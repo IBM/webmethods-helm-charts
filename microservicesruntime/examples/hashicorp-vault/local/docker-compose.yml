@@ -1,0 +1,73 @@
+# Local test environment: HashiCorp Vault (HTTPS, file storage) + webMethods Microservices Runtime 12.1+
+#
+#   vault-certs  -> generates a self-signed certificate for Vault into ./certs (one-shot)
+#   vault        -> Vault server with TLS listener
+#   vault-init   -> initializes/unseals Vault, creates engines, secrets, policy, AppRole and a token (one-shot)
+#   msr          -> MSR reading its secrets through $vault{} in application.properties
+#
+# See README.md in this folder for the test steps.
+
+services:
+  vault-certs:
+    image: docker.io/alpine/openssl:latest
+    entrypoint: ["/bin/sh", "/scripts/gen-certs.sh"]
+    volumes:
+      - ./scripts/gen-certs.sh:/scripts/gen-certs.sh:ro
+      - ./certs:/certs            # certificate and private key for Vault
+      - vault-ca:/ca              # public certificate only, mounted into the MSR
+
+  vault:
+    image: ${VAULT_IMAGE:-docker.io/hashicorp/vault:1.18}
+    command: ["server"]   # the image entrypoint adds -config=/vault/config
+    ports:
+      - "8200:8200"
+    environment:
+      VAULT_ADDR: https://127.0.0.1:8200
+      VAULT_CACERT: /vault/certs/vault_cert.pem
+    volumes:
+      - ./config/vault.hcl:/vault/config/vault.hcl:ro
+      - ./certs:/vault/certs:ro
+      - vault-data:/vault/file
+    depends_on:
+      vault-certs:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  vault-init:
+    image: ${VAULT_IMAGE:-docker.io/hashicorp/vault:1.18}
+    entrypoint: ["/bin/sh", "/scripts/init-vault.sh"]
+    environment:
+      VAULT_ADDR: https://vault:8200
+      VAULT_CACERT: /vault/certs/vault_cert.pem
+    volumes:
+      - ./scripts/init-vault.sh:/scripts/init-vault.sh:ro
+      - ./certs:/vault/certs:ro
+      - vault-init:/vault/init          # unseal key and root token (local test only!)
+      - msr-vault-token:/vault/token    # AppRole token handed over to the MSR
+    depends_on:
+      - vault
+
+  msr:
+    image: ${MSR_IMAGE:-ibmwebmethods.azurecr.io/webmethods-microservicesruntime:12.1}
+    ports:
+      - "5555:5555"   # Admin UI / HTTP
+      - "5543:5543"   # HTTPS
+    environment:
+      # Used by the property VAULT_ADDR=$env{VAULT_ADDR}
+      VAULT_ADDR: https://vault:8200
+      SAG_IS_CONFIG_PROPERTIES: /opt/softwareag/IntegrationServer/application.properties
+    volumes:
+      - ./application.properties:/opt/softwareag/IntegrationServer/application.properties:ro
+      # Vault server certificate, referenced by TLS_CERT_FILE (same path as in the Helm example)
+      - vault-ca:/etc/vault/tls:ro
+      # Vault access token written by vault-init, referenced by VAULT_TOKEN=$file{...}
+      - msr-vault-token:/etc/vault/token:ro
+    depends_on:
+      vault-init:
+        condition: service_completed_successfully
+
+volumes:
+  vault-ca:
+  vault-data:
+  vault-init:
+  msr-vault-token:
