@@ -1,0 +1,96 @@
+# -- Vault connections require an MSR 12.1 or later image
+image:
+  repository: ibmwebmethods.azurecr.io/webmethods-microservicesruntime
+  tag: "12.1"
+
+# -- The service account is bound to the Vault Kubernetes auth role "msr" (see README.md)
+serviceAccount:
+  create: true
+  name: msr
+
+# -- Vault Agent Injector. The agent logs in to Vault with the Kubernetes service account,
+# writes the token to /vault/secrets/token and renews it before it expires.
+podAnnotations:
+  vault.hashicorp.com/agent-inject: "true"
+  vault.hashicorp.com/role: "msr"
+  vault.hashicorp.com/agent-inject-token: "true"
+  # Only run the agent sidecar (no init container), so that the token read by the MSR is the one the agent renews
+  vault.hashicorp.com/agent-pre-populate: "false"
+  # Address of Vault, not needed if the injector is configured with the Vault address (e.g. Vault in the same cluster)
+  vault.hashicorp.com/service: "https://vault.example.com:8200"
+  # Certificate of the Vault HTTPS listener for the agent: secret vault-tls is mounted to /vault/tls
+  vault.hashicorp.com/tls-secret: "vault-tls"
+  vault.hashicorp.com/ca-cert: "/vault/tls/vault_cert.pem"
+
+# -- Wait until the agent has written the token before the MSR starts
+extraCommand: "until [ -s /vault/secrets/token ]; do sleep 1; done"
+
+# -- Address of Vault
+extraEnvs:
+  - name: VAULT_ADDR
+    value: "https://vault.example.com:8200"
+
+# -- Mount the public certificate of the Vault HTTPS listener to /etc/vault/tls
+secretMounts:
+  - name: vault-tls
+    path: /etc/vault/tls
+
+secretVolumes:
+  - name: vault-tls
+    secretName: vault-tls
+
+microservicesruntime:
+  # -- MSR 12 does not need a license key, so do not mount the license config map
+  licenseKeyProvided: false
+
+  properties:
+    # -- Vault connection "connection1" (primary connection).
+    # Reads the secret stored at <SECRET_MOUNT_POINT>/<SECRET_BASE_PATH>, here: webMethods_secrets/default
+    vault:
+      connection1:
+        type: com.webmethods.is.vault.hashicorp.HashiCorpVaultConnection
+        enabled: true
+        primary: true
+        secretsCache:
+          enabled: true
+          maxEntries: 1000
+          ttlSeconds: 300
+        properties:
+          SECRET_MOUNT_POINT: webMethods_secrets
+          SECRET_BASE_PATH: default
+          TRANSIT_MOUNT_POINT: webMethods_transit
+          ENCRYPTION_KEY: genericCredsEncryptKey
+          VAULT_ADDR: "$env{VAULT_ADDR}"
+          VAULT_TOKEN: '$file{"/vault/secrets/token"}'
+          TLS_CERT_FILE: '$file{"/etc/vault/tls/vault_cert.pem"}'
+
+      # -- Vault connection "connection2" (non-primary connection).
+      # Reads the secret stored at webMethods_secrets/database
+      connection2:
+        type: com.webmethods.is.vault.hashicorp.HashiCorpVaultConnection
+        enabled: true
+        primary: false
+        secretsCache:
+          enabled: true
+          maxEntries: 1000
+          ttlSeconds: 300
+        properties:
+          SECRET_MOUNT_POINT: webMethods_secrets
+          SECRET_BASE_PATH: database
+          TRANSIT_MOUNT_POINT: webMethods_transit
+          ENCRYPTION_KEY: genericCredsEncryptKey
+          VAULT_ADDR: "$env{VAULT_ADDR}"
+          VAULT_TOKEN: '$file{"/vault/secrets/token"}'
+          TLS_CERT_FILE: '$file{"/etc/vault/tls/vault_cert.pem"}'
+
+    # -- Retrieve secrets with $vault{<key>} (primary connection)
+    # or $vault{<alias>#<key>} (non-primary connection)
+    user:
+      Administrator:
+        password: "$vault{password}"
+
+    globalvariable:
+      dbUsername:
+        value: "$vault{connection2#mysql_username}"
+      dbPassword:
+        value: "$vault{connection2#mysql_password}"
