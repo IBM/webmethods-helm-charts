@@ -96,9 +96,9 @@ applications:
   datastore:
     name: datastore
     # -- Opensearch image name
-    imageName: opensearchproject/opensearch
+    imageName: ibmwebmethods.azurecr.io/opensearch
     # -- Opensearch image tag
-    imageTag: "2.19.1"
+    imageTag: "3.4.0"
     # -- Storage size for persistent volume
     replicas: 1
     # -- Cluster master nodes in the format "<name>-0, ..., <name>-(n-1)" where n is replicas. For a single node cluster it will be "<name>-0".

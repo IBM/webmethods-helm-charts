@@ -244,8 +244,8 @@ To enable it set the property `applications.jaegertracing.enabled` to `true` in 
 | applications.assetcatalog.resources.requests.cpu | int | `1` | Minimum CPU resource units(1 CPU unit is equivalent to 1 physical CPU core, or 1 virtual core) |
 | applications.assetcatalog.resources.requests.memory | string | `"2Gi"` | Minimum Memory resource units |
 | applications.datastore.cluster | object | `{"initial_cluster_manager_nodes":"datastore-0"}` | Cluster master nodes in the format "<name>-0, ..., <name>-(n-1)" where n is replicas. For a single node cluster it will be "<name>-0". |
-| applications.datastore.imageName | string | `"opensearchproject/opensearch"` | Opensearch image name |
-| applications.datastore.imageTag | string | `"2.19.1"` | Opensearch image tag |
+| applications.datastore.imageName | string | `"ibmwebmethods.azurecr.io/opensearch"` | Opensearch image name |
+| applications.datastore.imageTag | string | `"3.4.0"` | Opensearch image tag |
 | applications.datastore.name | string | `"datastore"` |  |
 | applications.datastore.replicas | int | `1` | Storage size for persistent volume |
 | applications.datastore.resources.limits.cpu | int | `1` | Maximum CPU resource units(1 CPU unit is equivalent to 1 physical CPU core, or 1 virtual core) |
