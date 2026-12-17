@@ -6,8 +6,6 @@ microservicesruntime:
   mws:
     # -- Connect to My webMethods Server hostname
     host:
-    # -- Connect to My webMethods Server Administrator password
-    password:
 
   properties:
     jdbc:
@@ -16,8 +14,8 @@ microservicesruntime:
         dbURL:
         # -- JDBC pool Process Engine database user ID
         userid:
-        # -- JDBC pool Process Engine database password
-        password:
+        # -- JDBC pool Process Engine database password, read from key `JDBC_PE_PASSWORD` of the mounted Secret
+        password: "$secret{JDBC_PE_PASSWORD}"
         # -- JDBC pool Process Engine database driver alias. To retrieve a list of available drivers, call GET `/admin/jdbc/driver` to running MSR.
         driverAlias:
         # -- JDBC pool Process Engine database number of connections
@@ -27,8 +25,8 @@ microservicesruntime:
         dbURL:
         # -- JDBC pool Process Audit database user ID
         userid:
-        # -- JDBC pool Process Audit database password
-        password:
+        # -- JDBC pool Process Audit database password, read from key `JDBC_PA_PASSWORD` of the mounted Secret
+        password: "$secret{JDBC_PA_PASSWORD}"
         # -- JDBC pool Process Audit database driver alias. Default is to use the Process Engine driver alias.
         driverAlias: "{{ .Values.microservicesruntime.properties.jdbc.pe.driverAlias }}"
         # -- JDBC pool Process Audit database number of connections
@@ -38,8 +36,8 @@ microservicesruntime:
         dbURL:
         # -- JDBC pool Archive database user ID
         userid:
-        # -- JDBC pool Archive database password
-        password:
+        # -- JDBC pool Archive database password, read from key `JDBC_ARCHIVE_PASSWORD` of the mounted Secret
+        password: "$secret{JDBC_ARCHIVE_PASSWORD}"
         # -- JDBC pool Archive database driver alias. Default is to use the Process Engine driver alias.
         driverAlias: "{{ .Values.microservicesruntime.properties.jdbc.pe.driverAlias }}"
       cus:
@@ -47,8 +45,8 @@ microservicesruntime:
         dbURL:
         # -- JDBC pool Central Users database user ID
         userid:
-        # -- JDBC pool Central Users database password
-        password:
+        # -- JDBC pool Central Users database password, read from key `JDBC_CUS_PASSWORD` of the mounted Secret
+        password: "$secret{JDBC_CUS_PASSWORD}"
         # -- JDBC pool Central Users database driver alias. Default is to use the Process Engine driver alias.
         driverAlias: "{{ .Values.microservicesruntime.properties.jdbc.pe.driverAlias }}"
 
@@ -98,8 +96,8 @@ microservicesruntime:
           myWebmethodsHost:     "{{ .Values.microservicesruntime.mws.host }}"
           # -- WmMonitor package connects to MWS port
           myWebmethodsPort:     8585
-          # -- WmMonitor package connects with MWS Adminitrator password
-          myWebmethodsPassword: "{{ .Values.microservicesruntime.mws.password }}"
+          # -- WmMonitor package connects with MWS Administrator password, read from key `MWS_ADMIN_PASSWORD` of the mounted Secret
+          myWebmethodsPassword: "$secret{MWS_ADMIN_PASSWORD}"
 
     peproperty:
       watt:
@@ -170,13 +168,23 @@ microservicesruntime:
         # -- Enable or disable IS internal statistic data collector. (Statistic data are visible on Monitor page.) We disable statistic data collector because of using Grafana and Prometheus.
         enabled: false
 
+# -- Mount the Secret with the BPM passwords at `/etc/secrets`, where MSR resolves `$secret{...}` values
+secretMounts:
+  - name: pe-secrets
+    path: /etc/secrets
+
+# -- Secret with the BPM passwords. Create it before installing (see README).
+secretVolumes:
+  - name: pe-secrets
+    secretName: pe-secrets
+
 jobs:
-# -- Create PE topics in UM on Helm post-install hook 
+# -- Create PE topics in UM on Helm post-install and post-upgrade hooks
 - name: deploy-pe-assets-to-um
   annotations:
-    "helm.sh/hook": post-install
+    "helm.sh/hook": post-install,post-upgrade
     "helm.sh/hook-weight": "0"
-    "helm.sh/hook-delete-policy": hook-succeeded
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
   image:
     repository: sagcr.azurecr.io/universalmessaging-tools
     tag: 10.15
@@ -188,10 +196,17 @@ jobs:
       # -- Set UM Realm URL from this file
       value: "{{ .Values.microservicesruntime.um.url }}"
   command: ["/bin/bash"]
-  # -- Shell script to deploy / create assets in UM using runUMTool.sh
+  # -- Shell script to create the PE topics in UM using runUMTool.sh. Topics that already exist are skipped, so the job can run again on upgrade.
   args:
     - -c
-    - >-
-        echo Deploying Assets in UM [$UM_HOST] ...;
-        runUMTool.sh CreateJMSTopic          -rname=$UM_URL -channelname=PEBroadcastTopic -synceachwrite=true
-        runUMTool.sh CreateJMSTopic          -rname=$UM_URL -channelname=PERestartTopic   -synceachwrite=true
+    - |
+      set -e
+      echo "Deploying assets in UM [$UM_URL] ..."
+      channels=$(runUMTool.sh ListChannels -rname="$UM_URL")
+      for topic in PEBroadcastTopic PERestartTopic; do
+        if grep -qw "$topic" <<< "$channels"; then
+          echo "Topic [$topic] already exists"
+        else
+          runUMTool.sh CreateJMSTopic -rname="$UM_URL" -channelname="$topic" -synceachwrite=true
+        fi
+      done
