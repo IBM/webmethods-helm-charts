@@ -56,6 +56,7 @@ helm install wm-mws mywebmethodsserver
 | `1.3.0` | `tpl` function support added on `podAnnotation` option. |
 | `1.3.1` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
 | `1.4.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
+| `1.4.1` | Fix `helm lint` error in `ingress.yaml` (invalid YAML document separator). Ingress URL in `NOTES.txt` falls back to `ingress.defaultHostname`, like the Ingress itself, instead of printing `http:///`. |
 
 ## Values
 
