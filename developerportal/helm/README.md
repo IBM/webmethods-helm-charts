@@ -60,6 +60,7 @@ Sub-folder `examples` contains some *values* examples for more use-cases. To use
 | `1.0.3` | `priorityClassName` support added. Error is corrected on using value `useDefaultAffinityRule == true`. Now, the release name is used in condition with `app.kubernetes.io/instance`. `affinity` and `topologySpreadConstraints` support added for Elasticsearch. Implementation of `extraConfigMaps` added. |
 | `1.0.4` | Fix leading newline in `extraConfigMaps` values: replaced `nindent` with `indent` in `configmaps-extra.yaml` to prevent XML and other strict parsers from failing on a leading blank line. |
 | `1.1.0` | Added Kubernetes Gateway API (Gateways and HTTPRoutes) support. |
+| `1.1.1` | Fix `helm lint` error in `ingress.yaml` (invalid YAML document separator). |
 
 ## Values
 
